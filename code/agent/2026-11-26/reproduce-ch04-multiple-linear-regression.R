@@ -17,7 +17,7 @@
 #               path (and, where two scripts are merged, the R object names)
 #               changed. Source scripts:
 #                 code/agent/2026-08-11/make-lecture-figures.R      (fig03, models)
-#                 code/agent/2026-08-13/make-restructure-figures.R  (fig-p05, H)
+#                 code/agent/2026-08-13/make-restructure-figures.R  (H)
 #                 code/agent/2026-08-26/verify-matrix-toolbox-numbers.R (det X'X)
 #                 code/agent/2026-08-27/verify-multiple-regression.R (sections 1-7)
 #                 code/agent/2026-08-27/make-added-variable-figure.R (fig-m02)
@@ -25,6 +25,7 @@
 #                 code/agent/2026-08-28/make-df-decomposition-figure.R (fig-m03)
 #                 code/agent/2026-11-25/verify-fwl-auxiliary-coefficients.R (FWL)
 #                 code/agent/2026-11-26/check-r9-numbers.R          (S(b), partial F)
+#                 code/agent/2026-11-30/make-projection-3d-figure.R (fig-p05-3d)
 #
 #               Data: ice cream consumption, CNU lecture note R examples, chapter 7
 #               (references/cnu-regression-lecture-note/강의노트/R 예제/7장/ice.csv.csv,
@@ -52,7 +53,6 @@ dir.create(FIG_DIR, recursive = TRUE, showWarnings = FALSE)
 COL_BLUE   <- "#2a78d6"
 COL_ORANGE <- "#eb6834"
 COL_AQUA   <- "#1baf7a"
-INK        <- "#0b0b0b"
 INK2       <- "#52514e"
 
 ice <- read.csv(
@@ -145,32 +145,85 @@ rec(s, "ratio (n-p-1)/n = sigma2 ML / sigma2 unbiased", s2_ml / s2_ls)
 # (Slide "모자행렬: 정의": definition only.)
 
 ## ---- Slide: "모자행렬: 직교사영" (orthogonal projection) ----------------------
-# Schematic, no data. Figure block copied from make-restructure-figures.R
-# (fig-p05); open_png() there is png(width = w, height = h, res = 170).
-png(file.path(FIG_DIR, "fig-p05-projection.png"), width = 1500, height = 1050, res = 170)
-par(mar = c(1, 1, 3.2, 1), col.axis = INK2, col.lab = INK, fg = INK2)
-plot(NA, xlim = c(-0.15, 1.15), ylim = c(-0.15, 1.0),
-     axes = FALSE, xlab = "", ylab = "",
-     main = "Fitted Values Are an Orthogonal Projection of y")
+# Toy data (n = 3), not the ice cream data. Figure block copied from
+# make-projection-3d-figure.R with its console checks left out (the X'e = 0 stop
+# check is kept); local() keeps its toy X, y, b and e from overwriting the ice
+# cream objects used further down.
+local({
+  X <- cbind(one = c(1, 1, 1), x1 = c(3, 1, 0))     # 3 x 2 design matrix
+  y <- c(3, 0, 2)                                    # response, a point in 3-D
+  H <- X %*% solve(t(X) %*% X) %*% t(X)              # 3 x 3 hat matrix
+  yhat <- drop(H %*% y)                              # (2.5, 1.5, 1) = X b
+  e    <- y - yhat                                   # (0.5, -1.5, 1) = (I - H) y
+  stopifnot(max(abs(t(X) %*% e)) < 1e-12)
 
-# column space of X drawn as a horizontal plane (line)
-lines(c(-0.05, 1.1), c(0, 0), col = INK2, lwd = 2)
-text(1.1, -0.07, "column space of X", col = INK2, pos = 2)
+  # another point of the column space, on the near side of the plane
+  b2   <- c(0.5, 1.1)
+  cand <- drop(X %*% b2)                             # (3.8, 1.6, 0.5)
 
-# y vector and its projection
-yv <- c(0.62, 0.80)
-arrows(0, 0, yv[1], yv[2], col = COL_BLUE,   lwd = 4, length = 0.14)
-arrows(0, 0, yv[1], 0,     col = COL_AQUA,   lwd = 4, length = 0.14)
-arrows(yv[1], 0, yv[1], yv[2], col = COL_ORANGE, lwd = 4, length = 0.14)
+  # rotation into the frame (q1 along y-hat, q2 = nv x q1, nv along e)
+  q1 <- yhat / sqrt(sum(yhat^2))
+  nv <- e / sqrt(sum(e^2))
+  q2 <- c(nv[2] * q1[3] - nv[3] * q1[2],             # cross product nv x q1
+          nv[3] * q1[1] - nv[1] * q1[3],
+          nv[1] * q1[2] - nv[2] * q1[1])
+  to_frame <- function(v) c(sum(v * q1), sum(v * q2), sum(v * nv))
 
-text(yv[1] / 2 - 0.02, yv[2] / 2 + 0.06, "y", col = COL_BLUE, cex = 1.5, font = 2)
-text(yv[1] / 2, -0.07, expression(hat(y) == H * y), col = COL_AQUA, cex = 1.3)
-text(yv[1] + 0.20, yv[2] / 2, expression(e == (I - H) * y),
-     col = COL_ORANGE, cex = 1.3)
+  png(file.path(FIG_DIR, "fig-p05-projection-3d.png"), width = 1500, height = 920, res = 230)
+  par(mar = c(0.5, 0.5, 3.2, 0.5))
 
-# right angle marker
-rect(yv[1] - 0.045, 0, yv[1], 0.045, border = INK2, lwd = 2)
-invisible(dev.off())
+  # plane patch: a rectangle of the column space in frame coordinates (z = 0)
+  patch <- cbind(c(-0.5, 4.5, 4.5, -0.5), c(-1.7, -1.7, 1.5, 1.5), 0)
+  lims  <- apply(rbind(patch, to_frame(y)), 2, range)
+
+  pm <- persp(x = lims[, 1], y = lims[, 2], z = matrix(0, 2, 2), zlim = lims[, 3],
+              theta = 0, phi = 40, d = 3, scale = FALSE,
+              border = NA, col = NA, box = FALSE,
+              main = "Fitted Values Are an Orthogonal Projection of y")
+  p2 <- function(v) { f <- to_frame(v); trans3d(f[1], f[2], f[3], pm) }
+
+  # zoom onto the drawing with a 1:1 aspect ratio
+  pp <- trans3d(patch[, 1], patch[, 2], patch[, 3], pm)
+  py <- p2(y)
+  plot.window(xlim = range(pp$x, py$x), ylim = range(pp$y, py$y), asp = 1)
+  seg <- function(a, b, ...) { pa <- p2(a); pb <- p2(b); segments(pa$x, pa$y, pb$x, pb$y, ...) }
+  arr <- function(a, b, ...) { pa <- p2(a); pb <- p2(b); arrows(pa$x, pa$y, pb$x, pb$y, ...) }
+  lab <- function(v, ...) { pv <- p2(v); text(pv$x, pv$y, ...) }
+
+  # column space of X: shaded plane
+  polygon(pp$x, pp$y, col = "#eeede8", border = INK2, lwd = 1.5)
+  text(pp$x[1], pp$y[1], "column space of X", col = INK2, cex = 1.05, adj = c(-0.08, -0.9))
+
+  # the two columns of X that span the plane: thin arrows
+  o <- c(0, 0, 0)
+  arr(o, X[, 1], col = INK2, lwd = 2, length = 0.10)
+  arr(o, X[, 2], col = INK2, lwd = 2, length = 0.10)
+  lab(X[, 1], expression(bold(1)), col = INK2, cex = 1.25, adj = c(-0.4, 0.9))
+  lab(X[, 2], expression(bold(x)[1]), col = INK2, cex = 1.25, adj = c(-0.3, 0.2))
+
+  # another point of the plane and its (longer) distance to y
+  seg(cand, y, col = INK2, lwd = 2, lty = 2)
+  pc <- p2(cand)
+  points(pc$x, pc$y, pch = 21, bg = "white", col = INK2, cex = 1.3, lwd = 2)
+  text(pc$x, pc$y, "another point", col = INK2, cex = 1.05, adj = c(0.5, 1.9))
+
+  # y, its projection y-hat and the residual e
+  arr(o, yhat, col = COL_AQUA,   lwd = 4, length = 0.14)
+  arr(yhat, y, col = COL_ORANGE, lwd = 4, length = 0.14)
+  arr(o, y,    col = COL_BLUE,   lwd = 4, length = 0.14)
+
+  # right-angle marker at the foot y-hat, between the green and orange arrows
+  s  <- 0.25
+  c1 <- yhat - s * q1; c2 <- c1 + s * nv; c3 <- yhat + s * nv
+  seg(c1, c2, col = INK2, lwd = 2); seg(c2, c3, col = INK2, lwd = 2)
+
+  lab(y * 0.8, "y", col = COL_BLUE, cex = 1.6, font = 2, adj = c(0.5, -0.6))
+  lab(yhat * 0.72, expression(hat(y) == H * y), col = COL_AQUA, cex = 1.4, adj = c(0.5, 1.4))
+  lab(yhat + 0.5 * e, expression(e == (I - H) * y), col = COL_ORANGE, cex = 1.4,
+      adj = c(1.08, 0.5))
+
+  invisible(dev.off())
+})
 
 ## ---- Slide: "모자행렬: 성질과 확인" (properties of H) --------------------------
 # make-restructure-figures.R "hat matrix numbers"; symmetry and idempotence are

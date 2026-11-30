@@ -107,9 +107,37 @@
 "감쇠 곡선: OLS와 WLS 비교","WLS SD",0.00599470539923168
 "감쇠 곡선: OLS와 WLS 비교","WLS RMSE",0.00599674686808523
 "감쇠 곡선: OLS와 WLS 비교","variance ratio OLS/WLS",4.30242507619484
-"감쇠 곡선: WLS의 한계","expected count at 4 cm = N0 exp(-4 MU)",134.758939981709
+"감쇠 곡선: WLS의 한계","row 135: expected count at 4 cm = N0 exp(-4 MU), N0 = 20000",134.758939981709
+"감쇠 곡선: WLS의 한계","row 135: P(N = 0) at 4 cm = exp(-expected count)",2.98494256346552e-59
 "감쇠 곡선: WLS의 한계","row 135: OLS bias",0.000489654586369959
+"감쇠 곡선: WLS의 한계","row 135: OLS bias MC SE",0.000278041424858469
 "감쇠 곡선: WLS의 한계","row 135: WLS bias",-0.000206030150037062
+"감쇠 곡선: WLS의 한계","row 135: WLS bias MC SE",0.00013404568777767
+"감쇠 곡선: WLS의 한계","row 135: MC SE of (WLS bias - OLS bias)",0.000243671484079178
+"감쇠 곡선: WLS의 한계","row 135: OLS RMSE",0.0124409212864109
+"감쇠 곡선: WLS의 한계","row 135: WLS RMSE",0.00599674686808523
+"감쇠 곡선: WLS의 한계","row 13.5: expected count at 4 cm = N0 exp(-4 MU), N0 = 2000",13.4758939981709
+"감쇠 곡선: WLS의 한계","row 13.5: P(N = 0) at 4 cm = exp(-expected count)",1.40440898043811e-06
+"감쇠 곡선: WLS의 한계","row 13.5: OLS bias",0.0089693140668583
+"감쇠 곡선: WLS의 한계","row 13.5: OLS bias MC SE",0.000924649143197022
+"감쇠 곡선: WLS의 한계","row 13.5: WLS bias",-0.00260986466584168
+"감쇠 곡선: WLS의 한계","row 13.5: WLS bias MC SE",0.000430115846867122
+"감쇠 곡선: WLS의 한계","row 13.5: MC SE of (WLS bias - OLS bias)",0.000826119313004244
+"감쇠 곡선: WLS의 한계","row 13.5: OLS RMSE",0.0423030222894523
+"감쇠 곡선: WLS의 한계","row 13.5: WLS RMSE",0.0194068461472936
+"감쇠 곡선: WLS의 한계","row 1.35: expected count at 4 cm = N0 exp(-4 MU), N0 = 200",1.34758939981709
+"감쇠 곡선: WLS의 한계","row 1.35: P(N = 0) at 4 cm = exp(-expected count)",0.259865939092926
+"감쇠 곡선: WLS의 한계","row 1.35: OLS bias",0.00336233337201874
+"감쇠 곡선: WLS의 한계","row 1.35: OLS bias MC SE",0.002132058017081
+"감쇠 곡선: WLS의 한계","row 1.35: WLS bias",-0.0279615387498942
+"감쇠 곡선: WLS의 한계","row 1.35: WLS bias MC SE",0.00133506986637475
+"감쇠 곡선: WLS의 한계","row 1.35: MC SE of (WLS bias - OLS bias)",0.00184862197078957
+"감쇠 곡선: WLS의 한계","row 1.35: OLS RMSE",0.0953839734479286
+"감쇠 곡선: WLS의 한계","row 1.35: WLS RMSE",0.0659157669599428
+"감쇠 곡선: WLS의 한계","row 13.5: share of points dropped (N = 0)",0
+"감쇠 곡선: WLS의 한계","row 13.5: share of repeats with a zero",0
+"감쇠 곡선: WLS의 한계","row 1.35: share of points dropped (N = 0)",0.0354545454545455
+"감쇠 곡선: WLS의 한계","row 1.35: share of repeats with a zero",0.3515
 "GLS 예제: Lake Huron 수위","n",98
 "GLS 예제: Lake Huron 수위","first year",1875
 "GLS 예제: Lake Huron 수위","last year",1972

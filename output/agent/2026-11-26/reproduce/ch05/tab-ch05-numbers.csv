@@ -17,6 +17,17 @@
 "진단 그림 4종 읽는 법","[notes] observation with fitted value > 0.42",30
 "진단 그림 4종 읽는 법","[notes] observation with the largest sqrt|r_i| among them",30
 "진단 그림 4종 읽는 법","[notes] Breusch-Pagan (Koenker, lmtest default) p-value",0.0710550758837044
+"정규 Q-Q 그림: 만드는 법과 읽는 법","[notes] grey band at the smallest point, lower (2.5%)",-2.95022134011756
+"정규 Q-Q 그림: 만드는 법과 읽는 법","[notes] grey band at the smallest point, upper (97.5%)",-1.48309377912035
+"정규 Q-Q 그림: 만드는 법과 읽는 법","ppoints(30) equals (i - 0.5)/30 (1 = TRUE)",1
+"정규 Q-Q 그림: 만드는 법과 읽는 법","z_1 = qnorm(1/60) for n = 30",-2.12804523418498
+"정규 Q-Q 그림: 만드는 법과 읽는 법","[notes] observation with the smallest r_i (left end)",6
+"정규 Q-Q 그림: 만드는 법과 읽는 법","[notes] observation with the largest r_i (right end)",30
+"정규 Q-Q 그림: 만드는 법과 읽는 법","[notes] observation with the second largest r_i",1
+"정규 Q-Q 그림: 만드는 법과 읽는 법","[notes] smallest r_i minus quartile line (< 0: below)",-0.608721362035591
+"정규 Q-Q 그림: 만드는 법과 읽는 법","[notes] largest r_i minus quartile line (> 0: above)",1.12233379643106
+"정규 Q-Q 그림: 만드는 법과 읽는 법","[notes] second largest r_i minus quartile line",1.01821829522753
+"정규 Q-Q 그림: 만드는 법과 읽는 법","[notes] Shapiro-Wilk p, studentized residuals of the full model",0.127603360689846
 "레버리지 $h_{ii}$","tr(H) = p + 1",4
 "레버리지 $h_{ii}$","average leverage (p+1)/n",0.133333333333333
 "레버리지 $h_{ii}$","rule of thumb 2(p+1)/n",0.266666666666667

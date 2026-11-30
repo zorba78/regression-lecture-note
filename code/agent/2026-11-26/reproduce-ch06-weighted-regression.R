@@ -36,10 +36,13 @@
 #                 fig-m06-gls-lakehuron.png,
 #                 tab-ch06-numbers.csv (columns slide, quantity, value)
 #
-#               Not reproduced: the Poisson-GLM column and the 13.5 / 1.3 rows of
-#               the slide "감쇠 곡선: WLS의 한계". No script that produced them
-#               exists in code/agent or in the git history, so they are not
-#               re-simulated here (see that section).
+#               Revised 2026-11-30: the table of the slide "감쇠 곡선: WLS의 한계"
+#               is now reproduced in full. The script that made its first
+#               version was not in code/agent or in the git history, so the
+#               rows for an expected weakest count of 13.5 and 1.35 are
+#               re-simulated here; the Poisson-GLM column was removed from the
+#               slide (user decision 2026-11-30: Poisson regression is outside
+#               the scope of the lecture) and is not computed.
 #
 #               Run   : from the project root,
 #                       Rscript code/agent/2026-11-26/reproduce-ch06-weighted-regression.R
@@ -541,15 +544,59 @@ rec("감쇠 곡선: OLS와 WLS 비교",
 
 ## ============================================================================
 ## Slide: 감쇠 곡선: WLS의 한계
-## Only the first row (weakest expected count 135, i.e. N0 exp(-MU * 4) for
-## the design above) can be reproduced: its OLS and WLS biases are the 2000
-## repeats of the previous slide. The Poisson-GLM column and the rows for an
-## expected count of 13.5 and 1.3 come from a simulation whose script is not
-## in code/agent or in the git history, so they are NOT recomputed here.
+## Bias of mu-hat for log-OLS and WLS (w_i = N_i) as the expected count at the
+## thickest point, N0 exp(-4 MU), falls from 135 to 13.5 to 1.35.
+## Design: same grid XG and MU as above; only N0 changes (20000, 2000, 200).
+##   - row 135 : the 2000 repeats of the previous slide (N0 = 20000)
+##   - row 13.5: 2000 new repeats with N0 = 2000
+##   - row 1.35: 2000 new repeats with N0 = 200
+##   The new repeats are drawn next on the same random stream (seed 20260824
+##   set above), so the slide caption "2000 repeats each" holds.
+## Zero counts: ln 0 is undefined, so a point with N_i = 0 is dropped and the
+## line is fitted to the remaining points of that repeat (the repeat is kept;
+## sim_one() above uses the same rule). Zeros occur only in the 1.35 row
+## (P(N = 0) = exp(-expected count)); the shares of dropped points and of
+## repeats with at least one zero are recorded.
+## Monte Carlo SE of a bias = SD of mu-hat over the B repeats / sqrt(B).
+## |bias| / MC SE < 2 means the bias is not distinguishable from 0.
 ## ============================================================================
+# same draws and fits as sim_one(), with N0 as an argument and the number of
+# dropped (zero-count) points returned as a third value
+sim_lim <- function(n0) {
+  Ns <- rpois(length(XG), n0 * exp(-MU * XG))
+  k  <- Ns > 0
+  d  <- data.frame(x = XG[k], N = Ns[k], logN = log(Ns[k]))
+  c(-coef(lm(logN ~ x, data = d))[2],
+    -coef(lm(logN ~ x, data = d, weights = d$N))[2],
+    sum(!k))
+}
+res13 <- replicate(2000, sim_lim(2000))
+res1  <- replicate(2000, sim_lim(200))
+
+# r: row 1 = OLS mu-hat, row 2 = WLS mu-hat, one column per repeat
+lim_row <- function(r) {
+  B <- ncol(r)
+  c(mean(r[1, ]) - MU, sd(r[1, ]) / sqrt(B),
+    mean(r[2, ]) - MU, sd(r[2, ]) / sqrt(B),
+    sd(r[2, ] - r[1, ]) / sqrt(B),             # MC SE of the paired difference WLS - OLS
+    sqrt(mean((r[1, ] - MU)^2)), sqrt(mean((r[2, ] - MU)^2)))
+}
+lim_q <- c("OLS bias", "OLS bias MC SE", "WLS bias", "WLS bias MC SE",
+           "MC SE of (WLS bias - OLS bias)", "OLS RMSE", "WLS RMSE")
+for (rw in list(list(lab = "135",  n0 = 20000, r = res),
+                list(lab = "13.5", n0 = 2000,  r = res13[1:2, ]),
+                list(lab = "1.35", n0 = 200,   r = res1[1:2, ]))) {
+  rec("감쇠 곡선: WLS의 한계",
+      c(sprintf("row %s: expected count at 4 cm = N0 exp(-4 MU), N0 = %d", rw$lab, rw$n0),
+        sprintf("row %s: P(N = 0) at 4 cm = exp(-expected count)", rw$lab),
+        sprintf("row %s: %s", rw$lab, lim_q)),
+      c(rw$n0 * exp(-MU * 4), exp(-rw$n0 * exp(-MU * 4)), lim_row(rw$r)))
+}
 rec("감쇠 곡선: WLS의 한계",
-    c("expected count at 4 cm = N0 exp(-4 MU)", "row 135: OLS bias", "row 135: WLS bias"),
-    c(N0 * exp(-MU * 4), bias[1], bias[2]))
+    c("row 13.5: share of points dropped (N = 0)", "row 13.5: share of repeats with a zero",
+      "row 1.35: share of points dropped (N = 0)", "row 1.35: share of repeats with a zero"),
+    c(mean(res13[3, ]) / length(XG), mean(res13[3, ] > 0),
+      mean(res1[3, ]) / length(XG), mean(res1[3, ] > 0)))
 
 ## ============================================================================
 ## Slide with no data-derived result (skipped): 일반화최소제곱(GLS): 정의와 WLS와의 관계

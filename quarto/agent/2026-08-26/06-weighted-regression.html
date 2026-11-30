@@ -2439,22 +2439,21 @@ display:block!important;
 </section>
 <section id="감쇠-곡선-wls의-한계" class="slide level2 smaller">
 <h2>감쇠 곡선: WLS의 한계</h2>
-<h3 id="최대가능도로의-전환"><i class="fa-solid fa-triangle-exclamation"></i> 최대가능도로의 전환</h3>
+<h3 id="계수가-적을-때의-편향"><i class="fa-solid fa-triangle-exclamation"></i> 계수가 적을 때의 편향</h3>
 <div class="callout callout-tip no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>가중치로 쓰는 <span class="math inline">\(N_i\)</span> 가 <strong>관측값 자체</strong>이므로, 계수가 적으면 가중치와 자료가 음의 상관을 갖게 되어 편향이 생김</p>
+<p>가중치로 쓰는 <span class="math inline">\(N_i\)</span> 가 <strong>관측값 자체</strong>이므로, 가중치와 자료 <span class="math inline">\(\ln N_i\)</span> 가 양의 상관을 가짐. 우연히 크게 나온 점이 큰 가중치를 받아 <span class="math inline">\(\hat\mu\)</span> 가 작게 추정되고, 이 편향은 계수가 적을수록 커짐</p>
 </div>
 </div>
 </div>
 <table class="caption-top">
-<caption>Bias in the estimated attenuation coefficient as the weakest signal gets smaller (2000 repeats each)</caption>
+<caption>Bias in the estimated attenuation coefficient as the weakest signal gets smaller (2000 repeats each; points with zero counts dropped)</caption>
 <thead>
 <tr class="header">
 <th style="text-align: right;">가장 얇은 신호의 기대계수</th>
 <th style="text-align: right;">OLS 편향</th>
 <th style="text-align: right;">WLS 편향</th>
-<th style="text-align: right;">Poisson GLM 편향</th>
 </tr>
 </thead>
 <tbody>
@@ -2462,19 +2461,16 @@ display:block!important;
 <td style="text-align: right;">135</td>
 <td style="text-align: right;">+0.0005</td>
 <td style="text-align: right;">−0.0002</td>
-<td style="text-align: right;">+0.0001</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">13.5</td>
 <td style="text-align: right;">+0.0090</td>
 <td style="text-align: right;">−0.0026</td>
-<td style="text-align: right;">−0.0000</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;"><strong>1.3</strong></td>
+<td style="text-align: right;"><strong>1.35</strong></td>
 <td style="text-align: right;">+0.0034</td>
-<td style="text-align: right;"><strong>−0.0286</strong></td>
-<td style="text-align: right;">−0.0083</td>
+<td style="text-align: right;"><strong>−0.0280</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2487,20 +2483,17 @@ display:block!important;
 계수가 수십 이상: 로그 변환 후 <span class="math inline">\(w_i=N_i\)</span> 로 <b>WLS</b>
 </li>
 <li>
-계수가 한 자리로 떨어짐: 로그를 취하지 말고 <b>Poisson 최대가능도</b>(로그연결 GLM)로 직접 적합
-</li>
-<li>
-계수가 0인 점: 로그가 정의되지 않으므로 WLS 자체가 불가능. GLM은 그대로 처리 가능
+계수가 한 자리로 떨어지거나 0인 점이 있음: 로그 변환 후 회귀를 쓰지 않음. 0은 로그가 정의되지 않으며, 계수 자료를 직접 다루는 모형이 필요함(이 특강의 범위 밖)
 </li>
 </ul>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>정직하게 한계도 말씀드리겠습니다. 가중치로 쓰는 N이 참값이 아니라 관측값입니다. 계수가 넉넉할 때는 문제가 안 되지만 계수가 적어지면 우연히 크게 나온 점이 큰 가중치를 함께 받게 되고, 자료와 가중치가 얽히면서 편향이 생깁니다.</p>
-<p>표를 위에서 아래로 보겠습니다. 가장 약한 신호의 기대계수가 135일 때는 WLS 편향이 0.0002로 없는 것이나 마찬가지인데, 13.5로 내려가면 0.0026, 1.3까지 떨어지면 0.0286으로 크게 커지고 마지막 줄에서는 오히려 OLS보다 나쁩니다.</p>
-<p>그러면 어떻게 할까요? 오른쪽 열을 보시면 Poisson 최대가능도, 곧 로그연결 GLM은 같은 상황에서 편향이 0.0083으로 훨씬 작습니다. 로그를 취해서 선형회귀로 바꾸는 대신 계수 자체를 Poisson으로 직접 모형화하기 때문입니다.</p>
-<p>실무 지침은 아래 상자에 세 줄로 정리해 두었습니다. 계수가 0인 점이 있으면 로그를 아예 취할 수 없다는 것도 기억해 두시면 좋겠습니다. 그때는 선택의 여지가 없습니다.</p>
+<p>정직하게 한계도 말씀드리겠습니다. 가중치로 쓰는 N이 참값이 아니라 관측값입니다. 계수가 넉넉할 때는 문제가 안 되지만 계수가 적어지면 우연히 크게 나온 점이 큰 가중치를 함께 받게 되고, 자료와 가중치가 얽히면서 편향이 생깁니다. 계수가 적은 두꺼운 쪽에서 직선이 위로 끌려 올라가면 기울기가 완만해지기 때문에, 감쇠계수는 실제보다 작게 추정됩니다.</p>
+<p>표를 위에서 아래로 보겠습니다. 가장 약한 신호의 기대계수가 135일 때는 OLS와 WLS의 편향이 0.0005와 0.0002로 모의실험 자체의 흔들림 안에 들어 있으니 없는 것이나 마찬가지입니다. 그런데 13.5로 내려가면 WLS 편향이 0.0026이 되고, 1.35까지 떨어지면 0.0280으로 크게 커져서 마지막 줄에서는 편향만 놓고 보면 오히려 OLS보다 큽니다. 13.5에서 OLS 편향이 0.0090으로 더 큰 것은 계수가 적으면 로그값이 평균적으로 아래로 치우치기 때문이고, 1.35 줄의 OLS 0.0034는 모의실험의 흔들림과 구별되지 않는 크기라서 OLS가 나아졌다고 읽으시면 안 됩니다.</p>
+<p>마지막 줄에는 사정이 하나 더 있습니다. 기대계수가 1.35이면 0이 자주 나오는데 0에는 로그를 취할 수 없어서, 이 모의실험에서는 0이 나온 점을 빼고 나머지 점으로 직선을 그었습니다. 이천 번 가운데 703번에서 그런 점이 하나 이상 나왔습니다. 그리고 흔들림까지 합친 전체 오차인 RMSE는 이 줄에서도 WLS가 0.0659로 OLS의 0.0954보다 작기 때문에, OLS로 돌아간다고 해결되는 문제도 아닙니다.</p>
+<p>실무 지침은 아래 상자에 두 줄로 정리해 두었습니다. 계수가 수십 이상이면 지금까지 보신 대로 로그를 취한 뒤 계수를 가중치로 넣어 WLS로 적합하시면 됩니다. 계수가 한 자리로 떨어지거나 0인 점이 있으면 로그를 취해서 직선을 맞추는 방법 자체를 쓰지 않는 것이 좋고, 이때는 계수 자료를 직접 다루는 모형이 필요합니다. 다만 그 모형은 오늘 특강의 범위를 넘어서기 때문에 여기서는 이런 경계가 있다는 것만 기억해 주시면 좋겠습니다. 즉, 로그를 취하고 N을 가중치로 쓰는 방법은 계수가 넉넉할 때 쓰는 방법입니다.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;

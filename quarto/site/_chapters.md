@@ -43,7 +43,7 @@
 <div class="num">CHAPTER 05</div>
 <div class="name">Diagnosis &amp; Variable Selection</div>
 <div class="ko">모형이 자료와 맞는지 보고 변수를 고르기</div>
-<div class="stat">31개 슬라이드 · 4.9 MB</div>
+<div class="stat">32개 슬라이드 · 4.9 MB</div>
 <div class="links">
 <a class="view" href="slides/05-diagnosis-variable-selection.html">슬라이드</a>
 <a class="pdf" href="pdf/05-diagnosis-variable-selection.pdf">PDF 1.3 MB</a>

@@ -26,6 +26,9 @@
 #                                                                    Scale-Location,
 #                                                                    Breusch-Pagan,
 #                                                                    Bonferroni test)
+#                 code/agent/2026-11-30/make-qq-plot-explainer-figure.R
+#                                                                   (fig-m05-qq-patterns;
+#                                                                    block added 2026-11-30)
 #                 code/agent/2026-08-28/outlier-leverage-influence-figure.R
 #                                                                   (fig-m05-outlier-...)
 #                 code/agent/2026-11-26/residual-pattern-figure.R   (fig-m05-residual-
@@ -45,8 +48,8 @@
 #                   code/agent/2026-08-31/export-data.R is used:
 #                   docs/data/gala.csv (n = 30);
 #                 - anscombe (base R datasets, Anscombe 1973);
-#                 - two simulated teaching panels, with the seeds of the original
-#                   scripts (20260828, 20260829).
+#                 - three simulated teaching panels, with the seeds of the original
+#                   scripts (20260828, 20260829, 20261130).
 #               Packages: MASS (boxcox), lmtest (bptest), as in the originals.
 #
 #               Outputs (and ONLY these; the PNGs the deck links to are never
@@ -150,6 +153,110 @@ rec(s, "[notes] observation with the largest sqrt|r_i| among them",
     which(yhat > 0.42)[which.max(sl[yhat > 0.42])])
 rec(s, "[notes] Breusch-Pagan (Koenker, lmtest default) p-value",
     bptest(fit_full)$p.value)
+
+## ---- Slide: "정규 Q-Q 그림: 만드는 법과 읽는 법" (Q-Q shapes, added 2026-11-30) --
+# Simulated teaching panel. Block copied from
+# code/agent/2026-11-30/make-qq-plot-explainer-figure.R with its seed; local()
+# keeps its n, err, z etc. apart from the ice cream objects. Each panel shows the
+# draw with the median Shapiro-Wilk W of 2000 (a typical draw; see that header).
+# The ice cream numbers after the figure back the slide body (z_1 = -2.13) and
+# the notes (band ends, observation labels, Shapiro-Wilk p of the full model).
+s <- "정규 Q-Q 그림: 만드는 법과 읽는 법"; cat("\n=== ", s, " ===\n", sep = "")
+local({
+  set.seed(20261130)
+
+  ## Studentized residuals of a straight-line fit whose errors are `err`
+  stud_resid <- function(err) {
+    x <- seq(1, 10, length.out = length(err))
+    y <- 2 + 0.5 * x + err
+    rstandard(lm(y ~ x))
+  }
+
+  ## A typical error vector: of `reps` draws, the one with the median W
+  typical_err <- function(gen, n, reps = 2000) {
+    errs <- replicate(reps, gen(n))
+    w <- apply(errs, 2, function(e) shapiro.test(stud_resid(e))$statistic)
+    errs[, order(w)[reps / 2]]
+  }
+
+  n_small <- 30
+  n_big   <- 160
+  err_out <- typical_err(rnorm, n_big)
+  err_out[n_big / 2] <- 6
+  err <- list(normal  = typical_err(rnorm, n_small),
+              heavy   = typical_err(function(n) rt(n, df = 3), n_big),
+              skew    = typical_err(function(n) rexp(n, rate = 1) - 1, n_big),
+              outlier = err_out)
+
+  ## Envelope for panel (a): 2000 data sets with N(0, 1) errors, n = 30
+  sims <- replicate(2000, sort(stud_resid(rnorm(n_small))))
+  band_lo <- apply(sims, 1, quantile, 0.025)
+  band_hi <- apply(sims, 1, quantile, 0.975)
+  rec(s, "[notes] grey band at the smallest point, lower (2.5%)", band_lo[1])
+  rec(s, "[notes] grey band at the smallest point, upper (97.5%)", band_hi[1])
+
+  titles  <- c(normal  = "(a) Normal errors",
+               heavy   = "(b) Heavy tails",
+               skew    = "(c) Right-skewed",
+               outlier = "(d) One outlier")
+  verdict <- c(normal  = "ends wander inside the band",
+               heavy   = "both ends bend away: S shape",
+               skew    = "both ends above: bowl shape",
+               outlier = "one point far above the line")
+  source_lab <- c(normal  = "normal, n = 30",
+                  heavy   = "t with 3 df, n = 160",
+                  skew    = "exponential, n = 160",
+                  outlier = "normal + 1 outlier, n = 160")
+
+  png(file.path(FIG_DIR, "fig-m05-qq-patterns.png"),
+      width = 2000, height = 700, res = 150)
+  ## cex = 1 after mfrow: a 1 x 4 layout would otherwise shrink text to 0.66
+  op <- par(mfrow = c(1, 4), cex = 1, mar = c(3.9, 3.9, 4.6, 0.8),
+            mgp = c(2.4, 0.7, 0))
+
+  for (k in names(err)) {
+    r  <- stud_resid(err[[k]])
+    rs <- sort(r)
+    z  <- qnorm(ppoints(length(r)))
+    ylim <- range(rs, if (k == "normal") c(band_lo, band_hi))
+    ylim <- ylim + c(-0.15, 0.12) * diff(ylim)
+    plot(z, rs, type = "n", ylim = ylim, xlab = "Theoretical quantile",
+         ylab = "Standardized residual")
+    if (k == "normal") {
+      polygon(c(z, rev(z)), c(band_lo, rev(band_hi)), col = "grey87", border = NA)
+      legend("bottomright", bty = "n", cex = 1.0, fill = "grey87",
+             border = NA, legend = "95% range, normal errors")
+    }
+    qqline(r, col = "#C44E52", lwd = 2.4)
+    points(z, rs, pch = 16, col = "#4C72B0", cex = if (k == "normal") 1.3 else 0.85)
+    box()
+    mtext(source_lab[[k]], side = 3, line = -1.6, adj = 0.06, cex = 0.92,
+          col = "grey30")
+    mtext(titles[[k]], side = 3, line = 2.4, cex = 1.3, font = 2)
+    mtext(verdict[[k]], side = 3, line = 0.7, cex = 1.05, col = "#C44E52")
+  }
+  par(op)
+  invisible(dev.off())
+})
+
+# ppoints(n) = (i - a)/(n + 1 - 2a), a = 1/2 for n > 10 (R help ?ppoints)
+rec(s, "ppoints(30) equals (i - 0.5)/30 (1 = TRUE)",
+    as.numeric(isTRUE(all.equal(ppoints(n), ((1:n) - 0.5) / n))))
+rec(s, "z_1 = qnorm(1/60) for n = 30", qnorm(ppoints(n))[1])
+# Full model: the Q-Q panel of "진단 그림 4종 읽는 법" plots sorted r_i against
+# qnorm(ppoints(30)) with qqline() through the quartiles (stats:::plot.lm).
+r_q <- rstandard(fit_full)
+rec(s, "[notes] observation with the smallest r_i (left end)", which.min(r_q))
+rec(s, "[notes] observation with the largest r_i (right end)", which.max(r_q))
+rec(s, "[notes] observation with the second largest r_i", order(r_q, decreasing = TRUE)[2])
+q_r   <- quantile(r_q, c(0.25, 0.75))
+slope <- diff(q_r) / diff(qnorm(c(0.25, 0.75)))
+dev_q <- sort(r_q) - (q_r[[1]] + slope * (qnorm(ppoints(n)) - qnorm(0.25)))
+rec(s, "[notes] smallest r_i minus quartile line (< 0: below)", dev_q[1])
+rec(s, "[notes] largest r_i minus quartile line (> 0: above)", dev_q[n])
+rec(s, "[notes] second largest r_i minus quartile line", dev_q[n - 1])
+rec(s, "[notes] Shapiro-Wilk p, studentized residuals of the full model",
+    shapiro.test(r_q)$p.value)
 
 ## ---- Slide: "레버리지 $h_{ii}$" (leverage) -------------------------------------
 s <- "레버리지 $h_{ii}$"; cat("\n=== ", s, " ===\n", sep = "")
