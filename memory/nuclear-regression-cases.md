@@ -11,7 +11,7 @@ date: 2026-08-13
 출처: ASTM E900-21e1; Metals 12(3), 481 (2022), doi:10.3390/met12030481
 
 **2. 감마선 분광 효율 검교정** — 각 측정점의 분산이 계수 통계로 이미 알려져 있어 가중치를 추정하지 않고 $w_i=1/\sigma_i^2$로 계산. 분산이 알려져 있을 때 역분산 가중만이 최소분산 추정을 준다. → 제8장 가중회귀의 실제 근거.
-출처: Analytical Chemistry 91(7) (2019), doi:10.1021/acs.analchem.9b00119; INMM Annual Meeting Proceedings
+출처(2026-11-30 정정): 일반 진술(분산 함수를 알 때의 검교정)은 Tellinghuisen, J. (2019), Analytical Chemistry 91(14), 8715-8722, doi:10.1021/acs.analchem.9b00119 — 감마분광 논문이 아니다(이전 기록의 91(7)은 오기). 감마분광 효율 교정은 Young, Kirkpatrick & Russ (2014), "Weighted Least Squares Fitting of Gamma Spectroscopy Efficiency Functions with Correlated Data Sets", INMM Annual Meeting Proceedings. 실제 자료는 Lépy (2018) ICRM GSWG 강의 슬라이드의 152Eu 15점(06장 예제, 감쇠 곡선 예제를 대체; 재배포 조건 미확인이라 docs/data 에 올리지 않음).
 
 **3. 방사선 선량-반응 (원폭 생존자 수명연구 LSS)** — 포아송 회귀로 1 Gy당 초과상대위험(ERR) 추정, 방사선방호 선량한도의 근거. 고형암 1958~2009: 105,444명, 22,538건, 3.1백만 인년. 여성은 선형 모형 ERR 0.64/Gy (95% CI 0.52~0.77), 남성은 선형-이차 모형이 더 적합해 1 Gy에서 ERR 0.20 (95% CI 0.12~0.28). 같은 자료라도 집단에 따라 설정할 모형이 달라짐. → 제6장 모형 선택, 제3장 신뢰구간과 연결.
 출처: Carcinogenesis (2025), "Summary of radiation effects on incidence of solid cancers in the Life Span Study of atomic bomb survivors: 1958-2009"

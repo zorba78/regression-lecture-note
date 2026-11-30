@@ -247,7 +247,7 @@ $y$는 맞히고 싶은 값이고 $x$는 그것을 설명해 줄 후보입니다
 ::: {.callout-tip appearance="minimal"}
 <ul>
 <li>ASTM E900-21e1. ASTM International. / <em>Metals</em>, 12(3), 481 (2022).</li>
-<li><em>Analytical Chemistry</em>, 91(7) (2019). / INMM Annual Meeting Proceedings.</li>
+<li>Lépy, M.-C. (2018). ICRM GSWG course material, LNE-LNHB. / Young, B. M., et al. (2014). <em>INMM Annual Meeting Proceedings</em>.</li>
 <li><em>Carcinogenesis</em> (2025). Life Span Study, 1958-2009.</li>
 </ul>
 :::

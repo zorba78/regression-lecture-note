@@ -884,7 +884,7 @@ $$\hat y_i = \hat\beta_0 + \hat\beta_1 x_{i1} + \dots + \hat\beta_p x_{ip}, \qqu
 
 첫째는 원자로압력용기 조사취화 예측식입니다. 중성자를 오래 맞으면 취성이 커지는데 그 정도를 샤르피 41줄 천이온도로 잽니다. 화학 조성과 조사량이 설명변수로 들어가고, 용접재냐 판재냐 하는 제품 형태도 들어갑니다. 숫자가 아닌 변수를 어떻게 넣느냐는 문제인데, 오늘 배울 가변수 장의 내용입니다.
 
-둘째는 감마선 분광기 효율 검교정입니다. 이 사례에는 특별한 점이 있습니다. 계수 통계로 각 측정점의 분산을 이미 알고 있다는 점입니다. 즉, 관측마다 신뢰도가 다르다는 뜻이니 같은 무게로 다루면 안 됩니다. 가중회귀 장의 문제입니다.
+둘째는 감마선 분광기 효율 검교정입니다. 이 사례에는 특별한 점이 있습니다. 측정점마다 효율의 불확도가 이미 계산되어 있다는 점인데, 계수 통계에 표준선원의 방사능이나 방출확률 같은 값의 불확도까지 합친 것입니다. 즉, 관측마다 신뢰도가 다르다는 뜻이니 같은 무게로 다루면 안 됩니다. 가중회귀 장의 문제입니다.
 
 셋째는 원폭 생존자 수명연구입니다. 방사선방호 선량한도의 근거가 되는 자료인데, 여성은 직선이 잘 맞고 남성은 선형-이차가 더 잘 맞습니다. 같은 자료인데 집단에 따라 세워야 할 모형이 달라지는 것입니다. 어느 모형을 고를 것이냐는 문제이고, 진단과 변수선택 장의 내용입니다.
 
@@ -964,8 +964,8 @@ $$\hat y_i = \hat\beta_0 + \hat\beta_1 x_{i1} + \dots + \hat\beta_p x_{ip}, \qqu
 <ul>
 <li>ASTM E900-21e1. <em>Standard Guide for Predicting Radiation-Induced Transition Temperature Shift in Reactor Vessel Materials</em>. ASTM International.</li>
 <li><em>Metals</em>, 12(3), 481 (2022). doi:10.3390/met12030481</li>
-<li><em>Analytical Chemistry</em>, 91(7) (2019). doi:10.1021/acs.analchem.9b00119</li>
-<li>INMM Annual Meeting Proceedings. Weighted least squares fitting of gamma spectroscopy efficiency functions.</li>
+<li>Lépy, M.-C. (2018). Fitting in gamma-ray spectrometry. ICRM Gamma-Ray Spectrometry Working Group course material, LNE-LNHB.</li>
+<li>Young, B. M., Kirkpatrick, J. M., &amp; Russ, W. (2014). Weighted least squares fitting of gamma spectroscopy efficiency functions with correlated data sets. <em>INMM Annual Meeting Proceedings</em>.</li>
 <li>Summary of radiation effects on incidence of solid cancers in the Life Span Study of atomic bomb survivors: 1958-2009. <em>Carcinogenesis</em> (2025).</li>
 </ul>
 :::

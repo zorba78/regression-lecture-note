@@ -89,55 +89,57 @@
 "역추정: 2차 검교정 곡선의 수치 예","quad sigma2_hat",0.460790162964285
 "역추정: 2차 검교정 곡선의 수치 예","x0_hat from the straight line",0.191258456451004
 "역추정: 2차 검교정 곡선의 수치 예","x0_hat(quad) - x0_hat(line)",0.0119582986980108
-"감쇠 곡선: 분산의 증가","N at 0.0 cm",19920
-"감쇠 곡선: 분산의 증가","N at 1.2 cm",4449
-"감쇠 곡선: 분산의 증가","N at 2.4 cm",1046
-"감쇠 곡선: 분산의 증가","N at 3.6 cm",216
-"감쇠 곡선: 분산의 증가","N at 4.0 cm",139
-"감쇠 곡선: 분산의 증가","Var(log N) = 1/N at 0.0 cm",5.02008032128514e-05
-"감쇠 곡선: 분산의 증가","Var(log N) = 1/N at 1.2 cm",0.000224769611148573
-"감쇠 곡선: 분산의 증가","Var(log N) = 1/N at 2.4 cm",0.000956022944550669
-"감쇠 곡선: 분산의 증가","Var(log N) = 1/N at 3.6 cm",0.00462962962962963
-"감쇠 곡선: 분산의 증가","Var(log N) = 1/N at 4.0 cm",0.00719424460431655
-"감쇠 곡선: 분산의 증가","variance ratio 4.0 cm / 0 cm (fold)",143.309352517986
-"감쇠 곡선: OLS와 WLS 비교","OLS bias",0.000489654586369959
-"감쇠 곡선: OLS와 WLS 비교","OLS SD",0.0124343905308887
-"감쇠 곡선: OLS와 WLS 비교","OLS RMSE",0.0124409212864109
-"감쇠 곡선: OLS와 WLS 비교","WLS bias",-0.000206030150037062
-"감쇠 곡선: OLS와 WLS 비교","WLS SD",0.00599470539923168
-"감쇠 곡선: OLS와 WLS 비교","WLS RMSE",0.00599674686808523
-"감쇠 곡선: OLS와 WLS 비교","variance ratio OLS/WLS",4.30242507619484
-"감쇠 곡선: WLS의 한계","row 135: expected count at 4 cm = N0 exp(-4 MU), N0 = 20000",134.758939981709
-"감쇠 곡선: WLS의 한계","row 135: P(N = 0) at 4 cm = exp(-expected count)",2.98494256346552e-59
-"감쇠 곡선: WLS의 한계","row 135: OLS bias",0.000489654586369959
-"감쇠 곡선: WLS의 한계","row 135: OLS bias MC SE",0.000278041424858469
-"감쇠 곡선: WLS의 한계","row 135: WLS bias",-0.000206030150037062
-"감쇠 곡선: WLS의 한계","row 135: WLS bias MC SE",0.00013404568777767
-"감쇠 곡선: WLS의 한계","row 135: MC SE of (WLS bias - OLS bias)",0.000243671484079178
-"감쇠 곡선: WLS의 한계","row 135: OLS RMSE",0.0124409212864109
-"감쇠 곡선: WLS의 한계","row 135: WLS RMSE",0.00599674686808523
-"감쇠 곡선: WLS의 한계","row 13.5: expected count at 4 cm = N0 exp(-4 MU), N0 = 2000",13.4758939981709
-"감쇠 곡선: WLS의 한계","row 13.5: P(N = 0) at 4 cm = exp(-expected count)",1.40440898043811e-06
-"감쇠 곡선: WLS의 한계","row 13.5: OLS bias",0.0089693140668583
-"감쇠 곡선: WLS의 한계","row 13.5: OLS bias MC SE",0.000924649143197022
-"감쇠 곡선: WLS의 한계","row 13.5: WLS bias",-0.00260986466584168
-"감쇠 곡선: WLS의 한계","row 13.5: WLS bias MC SE",0.000430115846867122
-"감쇠 곡선: WLS의 한계","row 13.5: MC SE of (WLS bias - OLS bias)",0.000826119313004244
-"감쇠 곡선: WLS의 한계","row 13.5: OLS RMSE",0.0423030222894523
-"감쇠 곡선: WLS의 한계","row 13.5: WLS RMSE",0.0194068461472936
-"감쇠 곡선: WLS의 한계","row 1.35: expected count at 4 cm = N0 exp(-4 MU), N0 = 200",1.34758939981709
-"감쇠 곡선: WLS의 한계","row 1.35: P(N = 0) at 4 cm = exp(-expected count)",0.259865939092926
-"감쇠 곡선: WLS의 한계","row 1.35: OLS bias",0.00336233337201874
-"감쇠 곡선: WLS의 한계","row 1.35: OLS bias MC SE",0.002132058017081
-"감쇠 곡선: WLS의 한계","row 1.35: WLS bias",-0.0279615387498942
-"감쇠 곡선: WLS의 한계","row 1.35: WLS bias MC SE",0.00133506986637475
-"감쇠 곡선: WLS의 한계","row 1.35: MC SE of (WLS bias - OLS bias)",0.00184862197078957
-"감쇠 곡선: WLS의 한계","row 1.35: OLS RMSE",0.0953839734479286
-"감쇠 곡선: WLS의 한계","row 1.35: WLS RMSE",0.0659157669599428
-"감쇠 곡선: WLS의 한계","row 13.5: share of points dropped (N = 0)",0
-"감쇠 곡선: WLS의 한계","row 13.5: share of repeats with a zero",0
-"감쇠 곡선: WLS의 한계","row 1.35: share of points dropped (N = 0)",0.0354545454545455
-"감쇠 곡선: WLS의 한계","row 1.35: share of repeats with a zero",0.3515
+"효율 교정 예제: 상대불확도가 기록된 자료","n",15
+"효율 교정 예제: 상대불확도가 기록된 자료","min u (%)",1.5
+"효율 교정 예제: 상대불확도가 기록된 자료","max u (%)",12.3
+"효율 교정 예제: 상대불확도가 기록된 자료","u ratio max/min (8.2)",8.2
+"효율 교정 예제: 상대불확도가 기록된 자료","weight ratio max/min (67)",67.24
+"효율 교정 예제: OLS와 WLS의 두 곡선","unweighted fit: points equal to source (1) at 5 decimals",15
+"효율 교정 예제: OLS와 WLS의 두 곡선","weighted fit: points equal to source (2) at 5 decimals",13
+"효율 교정 예제: OLS와 WLS의 두 곡선","max |recomputed/source (1) - 1| (%)",0.580833838928063
+"효율 교정 예제: OLS와 WLS의 두 곡선","max |recomputed/source (2) - 1| (%)",0.512144741246745
+"효율 교정 예제: OLS와 WLS의 두 곡선","WLS/OLS - 1 at 564.5 keV (%)",2.50688294330987
+"효율 교정 예제: OLS와 WLS의 두 곡선","WLS/OLS - 1 at 444 keV (%)",2.33151554742885
+"효율 교정 예제: OLS와 WLS의 두 곡선","WLS/OLS - 1 at 411.3 keV (%)",2.06326203219891
+"효율 교정 예제: OLS와 WLS의 두 곡선","WLS/OLS - 1 at 688.6 keV (%)",1.9566274575886
+"효율 교정 예제: OLS와 WLS의 두 곡선","observed/WLS - 1 at 564.5 keV (%)",-10.9172815746131
+"효율 교정 예제: OLS와 WLS의 두 곡선","weight of the 564.5 keV point / weight of a u = 1.5% point",0.0148720999405116
+"효율 교정 예제: OLS와 WLS의 두 곡선","notes: max |WLS/OLS - 1| over the range (%)",3.15314788465952
+"효율 교정 예제: OLS와 WLS의 두 곡선","notes: energy of that maximum (keV)",173.084305015685
+"효율 교정 예제: OLS와 WLS의 두 곡선","notes: share of rounding draws matching all 15 of column (2)",0.0664
+"효율 교정 예제: 자유도보다 작은 $X^2$","X2 (quartic)",1.43367256021039
+"효율 교정 예제: 자유도보다 작은 $X^2$","df",10
+"효율 교정 예제: 자유도보다 작은 $X^2$","max |r_w|",0.939876645445503
+"효율 교정 예제: 자유도보다 작은 $X^2$","P(chi2(10) <= X2)",0.000872551897258673
+"효율 교정 예제: 자유도보다 작은 $X^2$","sigma2_hat = X2/df",0.143367256021039
+"효율 교정 예제: 자유도보다 작은 $X^2$","sigma_hat (0.379)",0.37863868796128
+"효율 교정 예제: 자유도보다 작은 $X^2$","rounding MC: min X2",1.10207570905716
+"효율 교정 예제: 자유도보다 작은 $X^2$","rounding MC: max X2",2.46411152590941
+"효율 교정 예제: 자유도보다 작은 $X^2$","notes: upper-tail p of X2",0.999127448102741
+"효율 교정 예제: 다항식 차수의 선택","degree 1: X2",50.1454791008947
+"효율 교정 예제: 다항식 차수의 선택","degree 2: X2",43.8539631297127
+"효율 교정 예제: 다항식 차수의 선택","degree 3: X2",6.79439044515577
+"효율 교정 예제: 다항식 차수의 선택","degree 4: X2",1.43367256021039
+"효율 교정 예제: 다항식 차수의 선택","degree 5: X2",1.15085168522655
+"효율 교정 예제: 다항식 차수의 선택","degree 1: df",13
+"효율 교정 예제: 다항식 차수의 선택","degree 2: df",12
+"효율 교정 예제: 다항식 차수의 선택","degree 3: df",11
+"효율 교정 예제: 다항식 차수의 선택","degree 4: df",10
+"효율 교정 예제: 다항식 차수의 선택","degree 5: df",9
+"효율 교정 예제: 다항식 차수의 선택","degree 1: lack-of-fit p",2.8149009175065e-06
+"효율 교정 예제: 다항식 차수의 선택","degree 2: lack-of-fit p",1.61714702879586e-05
+"효율 교정 예제: 다항식 차수의 선택","degree 3: lack-of-fit p",0.8154813316174
+"효율 교정 예제: 다항식 차수의 선택","degree 4: lack-of-fit p",0.999127448102741
+"효율 교정 예제: 다항식 차수의 선택","degree 5: lack-of-fit p",0.999003841822893
+"효율 교정 예제: 다항식 차수의 선택","F for the degree-4 term",37.3915078918626
+"효율 교정 예제: 다항식 차수의 선택","p of that F(1, 10)",0.000113448107337088
+"효율 교정 예제: 다항식 차수의 선택","F for the degree-5 term",2.21174275324057
+"효율 교정 예제: 다항식 차수의 선택","p of that F(1, 9)",0.171135449769065
+"효율 교정 예제: 다항식 차수의 선택","notes: max |cubic/quartic - 1| (%)",4.77492555888658
+"효율 교정 예제: 다항식 차수의 선택","notes: energy of that maximum (keV)",174.360517737962
+"효율 교정 예제: 상관된 교정점과 GLS","eff_hat at 661.7 keV",0.00131377888268453
+"효율 교정 예제: 상관된 교정점과 GLS","relative SE (%) with sigma^2 = 1",1.15645912452272
+"효율 교정 예제: 상관된 교정점과 GLS","notes: relative SE (%) with sigma2_hat",0.437880165590136
 "GLS 예제: Lake Huron 수위","n",98
 "GLS 예제: Lake Huron 수위","first year",1875
 "GLS 예제: Lake Huron 수위","last year",1972

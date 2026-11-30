@@ -10,9 +10,9 @@ date: 2026-11-25
 | 항목 | 값 |
 |:--|:--|
 | active | none |
-| updated | 2026-11-30 12:10 |
+| updated | 2026-11-30 16:30 |
 | updated_by | claude |
-| stop_reason | 04 3차원 그림·05 Q-Q 슬라이드 완료, 사용자 검토 대기 |
+| stop_reason | 06장 효율 교정 예제 교체 완료(미커밋), 사용자 검토 대기 |
 
 `active` 는 `claude` / `fallback` / `none` 중 하나, `updated` 는 현지 시각 `YYYY-MM-DD HH:MM`, `updated_by` 는 `claude` / `copilot`.
 
@@ -34,6 +34,12 @@ date: 2026-11-25
 - 커밋·푸시.
 
 ## 다음 단계
+
+- 06장 감쇠 곡선→효율 교정 예제 교체·인용 수정 완료·검증됨(2026-11-30, 미커밋): 감쇠 곡선 4장 삭제, `효율 교정 예제:` 5장 추가(상대불확도가 기록된 자료 / OLS와 WLS의 두 곡선 / 자유도보다 작은 X² / 다항식 차수의 선택 / 상관된 교정점과 GLS), 06 H2 30→31. 자료 Lépy 2018 ICRM 슬라이드 9쪽 152Eu 15점, 효율 기호 η, w=1/u², 4차 log-log. 수치: X² 1.43(df 10), 차수별 X² 50.1/43.9/6.79/1.43/1.15, 4차항 F 37.4(p 0.000113), 5차항 F 2.21(p 0.171), 564.5 keV 에서 WLS가 OLS보다 2.51% 높음, 661.7 keV η̂ 1.31e-3(1.16%). 그림 output/agent/2026-11-30/fig-e06-*.png, 스크립트 code/agent/2026-11-30/make-ch06-efficiency-figures.R, 재현 스크립트 ch06 갱신(exit 0, 오케스트레이터 실행). 인용: Tellinghuisen 2019 Anal. Chem. 91(14) 8715-8722(일반 검교정), Lépy 2018, Young·Kirkpatrick·Russ 2014, Lépy·Pearce·Sima 2015, Geraldo & Smith 1990 NIM A 290(2-3) 499-508 — 01·06·08장 반영, 91(7)·"감쇠" 0건. 연쇄: 01 노트 IDX 21, 05 노트 IDX 21·22. 자료는 재배포 조건 미확인이라 docs/data 미등록. 01·05·06·08 clipped 0 / overflow 0(워커), docs/slides 8/8 동일, docs/pdf 0건. 사용자 결정 대기: 08 요약표 6장 행에 효율 예제 추가, 06 정리 본문 반영(넘침), X²가 너무 작은 경우를 절차·체크리스트에 덧붙일지, 24점 자료 추가 사용.
+- 주의: 04 qmd 53·82행에 사용자가 직접 고친 것으로 보이는 미커밋 수정이 있음("만큼 설명", "설명변수를 여러 개인 경우", "First 5 rows"). 워커 작업 아님. 건드리지 말 것. 04 html·docs/slides/04 는 이 수정 전 렌더본이라 재렌더 필요.
+
+- 완료·검증됨(2026-11-30, 미커밋; 직전 커밋 b5db193): (A) 04 3차원 직교사영 그림 보강(격자 바닥, ŷ를 34° 돌린 시점, 표시 625×383→625×491px, 캡션 2줄; 04 qmd 2줄) (B) 05 Q-Q 슬라이드 본문 4불릿→3불릿·0.95em, "바로 뒤"→"Q-Q 그림 다음 슬라이드부터", "방금 본"→"앞에서 본", Poisson 문장→"로그 변환 회귀를 쓰지 않게 되는 것도 같은 이야기"(05 qmd 17줄, Poisson 0건) (C) 06 표·대본 1.35→1.3(6줄). 다른 장 0, 04·05·06 clipped 0 / overflow 0(워커 실행), 사이트 재빌드·docs/slides 동일(오케스트레이터), docs/pdf 0건. 캡처 04:011·05:004 오케스트레이터 확인.
+- 감마분광 효율·불확도 가중회귀 자료 수집 완료, 사용자에게 보고함(2026-11-30; 강의자료 수정 없음, 파일 생성 없음). 핵심: (1) 실제 자료 표가 있는 공개 문서 = M.-C. Lépy, "Fitting in gamma-ray spectrometry", ICRM GSWG 2018 강의 슬라이드(lnhb.fr/pdf/ICRM_GSWG/2018/Courses/M.C.Lepy_Fitting-applications.pdf): 152Eu 15점(E, 효율, 상대불확도, 가중/비가중 4차 log-log 적합값), 다핵종 24점(적합값·잔차·상관 반영 전후). 오케스트레이터가 15점 표를 R로 재현(적합값 차이 0.6% 이내, 가중 X²=1.43, df 10). 재배포 조건 미확인. (2) 문헌: Geraldo & Smith 1990 NIM A; Kis et al. 1998 NIM A 418:374; Lépy, Pearce, Sima 2015 Metrologia 52:S123; Young, Kirkpatrick, Russ 2014 INMM(정확한 제목 끝에 "with Correlated Data Sets"); Shirono et al. 2017 ARI 121:131; Williams 2016 EPJ WoC 106:07004; Semkova, Otuka, Plompen 2024 JNST 61(2):151. (3) 덱 인용 오류 발견(미수정): doi:10.1021/acs.analchem.9b00119 는 Tellinghuisen, Anal. Chem. 2019, 91(14), 8715-8722 이고 감마분광 논문이 아님 — 덱(01·06장)과 memory/nuclear-regression-cases.md 는 91(7)로 적음. 다음 단계는 사용자 지시 대기(슬라이드 반영 여부).
 
 - 04장 3차원 직교사영 그림·05장 Q-Q 슬라이드 완료·검증됨(2026-11-30, 미커밋): (A) 04 `모자행렬: 직교사영` 그림을 `output/agent/2026-11-30/fig-p05-projection-3d.png`(스크립트 code/agent/2026-11-30/make-projection-3d-figure.R; 1=(1,1,1), x1=(3,1,0), y=(3,0,2))로 교체, 캡션·대본 수정(04 qmd 8줄). (B) 05 `정규 Q-Q 그림: 만드는 법과 읽는 법` 1장 추가(H2 31→32, 화면 8/35; 그림 fig-m05-qq-patterns.png, 용어는 덱 다수인 "Q-Q 그림"). 다른 장 qmd 변경 0, 04·05 clipped 0 / overflow 0(워커 실행), 사이트 재빌드(오케스트레이터), docs/slides 04·05·06 동일, docs/pdf 0건. 재현 스크립트 ch04·ch05 갱신(옛 reproduce/ch04/fig-p05-projection.png 삭제). 사용자 결정 대기: Q-Q 슬라이드 본문 분량 축소, 3차원 그림 크기·점선 후보점·캡션 3줄, 05:235·레버리지 노트의 "바로 뒤/방금 본" 표현, `이 장의 정리`에 Q-Q 추가, 05:881 Poisson 문장, 06 표 1.35 표기.
 

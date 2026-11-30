@@ -33,7 +33,7 @@
 <div class="num">CHAPTER 04</div>
 <div class="name">Multiple Linear Regression</div>
 <div class="ko">설명변수를 여럿 넣고 계수를 읽는 법</div>
-<div class="stat">44개 슬라이드 · 4.8 MB · 자료 ice.csv</div>
+<div class="stat">44개 슬라이드 · 4.9 MB · 자료 ice.csv</div>
 <div class="links">
 <a class="view" href="slides/04-multiple-linear-regression.html">슬라이드</a>
 <a class="pdf" href="pdf/04-multiple-linear-regression.pdf">PDF 1.3 MB</a>
@@ -53,7 +53,7 @@
 <div class="num">CHAPTER 06</div>
 <div class="name">Weighted Regression</div>
 <div class="ko">관측마다 신뢰도가 다를 때의 가중회귀와 GLS</div>
-<div class="stat">30개 슬라이드 · 5.0 MB</div>
+<div class="stat">31개 슬라이드 · 5.0 MB</div>
 <div class="links">
 <a class="view" href="slides/06-weighted-regression.html">슬라이드</a>
 <a class="pdf" href="pdf/06-weighted-regression.pdf">PDF 1.1 MB</a>
