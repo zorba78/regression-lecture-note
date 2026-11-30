@@ -47,7 +47,7 @@ editor_options:
 ### <i class="fa-solid fa-question"></i> 연구 질문
 
 ::: {.callout-note appearance="minimal"}
-<i class="fa-solid fa-circle-question"></i> **이 장의 질문**: 회귀분석이란 무엇이며, 어떤 절차로 수행하는가?
+<i class="fa-solid fa-circle-question"></i> **Question**: 회귀분석이란 무엇이며, 어떤 절차로 수행하는가?
 :::
 
 ::: {.callout-tip appearance="minimal"}

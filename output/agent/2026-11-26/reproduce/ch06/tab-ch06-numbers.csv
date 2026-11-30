@@ -137,42 +137,34 @@
 "효율 교정 예제: 다항식 차수의 선택","p of that F(1, 9)",0.171135449769065
 "효율 교정 예제: 다항식 차수의 선택","notes: max |cubic/quartic - 1| (%)",4.77492555888658
 "효율 교정 예제: 다항식 차수의 선택","notes: energy of that maximum (keV)",174.360517737962
-"효율 교정 예제: 상관된 교정점과 GLS","eff_hat at 661.7 keV",0.00131377888268453
-"효율 교정 예제: 상관된 교정점과 GLS","relative SE (%) with sigma^2 = 1",1.15645912452272
-"효율 교정 예제: 상관된 교정점과 GLS","notes: relative SE (%) with sigma2_hat",0.437880165590136
-"GLS 예제: Lake Huron 수위","n",98
-"GLS 예제: Lake Huron 수위","first year",1875
-"GLS 예제: Lake Huron 수위","last year",1972
-"GLS 예제: Lake Huron 수위","Durbin-Watson d",0.439493229265357
-"GLS 예제: Lake Huron 수위","Durbin-Watson exact p",1.01937621375643e-22
-"GLS 예제: Lake Huron 수위","residual ACF lag 1",0.761596333689511
-"GLS 예제: Lake Huron 수위","residual ACF lag 2",0.464353852532843
-"GLS 예제: Lake Huron 수위","residual ACF lag 3",0.261093323740912
-"GLS 예제: Lake Huron 수위","runs of one sign",19
-"GLS 예제: Lake Huron 수위","sign changes (= runs - 1)",18
-"GLS 예제: OLS와 GLS 비교","rho REML",0.824767412940849
-"GLS 예제: OLS와 GLS 비교","rho Cochrane-Orcutt",0.768330969114309
-"GLS 예제: OLS와 GLS 비교","rho ML",0.783475084774131
-"GLS 예제: OLS와 GLS 비교","OLS b0",625.554917914682
-"GLS 예제: OLS와 GLS 비교","OLS SE(b0)",7.76429309453637
-"GLS 예제: OLS와 GLS 비교","GLS b0",616.488693180737
-"GLS 예제: OLS와 GLS 비교","GLS SE(b0)",24.3626322251209
-"GLS 예제: OLS와 GLS 비교","OLS b1",-0.0242011106223183
-"GLS 예제: OLS와 GLS 비교","OLS SE(b1)",0.00403610790322282
-"GLS 예제: OLS와 GLS 비교","GLS b1",-0.0194345899710192
-"GLS 예제: OLS와 GLS 비교","GLS SE(b1)",0.0126641385232237
-"GLS 예제: OLS와 GLS 비교","OLS t(b1)",-5.99615054964059
-"GLS 예제: OLS와 GLS 비교","GLS t(b1)",-1.53461602898451
-"GLS 예제: OLS와 GLS 비교","OLS p(b1)",3.54522961482914e-08
-"GLS 예제: OLS와 GLS 비교","GLS p(b1)",0.128167403734439
-"GLS 예제: OLS와 GLS 비교","OLS 95% CI lower",-0.0322127214898273
-"GLS 예제: OLS와 GLS 비교","OLS 95% CI upper",-0.0161894997548092
-"GLS 예제: OLS와 GLS 비교","GLS 95% CI lower",-0.0445727062585654
-"GLS 예제: OLS와 GLS 비교","GLS 95% CI upper",0.00570352631652693
-"GLS 예제: OLS와 GLS 비교","SE ratio GLS/OLS (slope)",3.13771059319583
-"GLS 예제: OLS와 GLS 비교","CI width ratio GLS/OLS",3.13771059319584
-"GLS 예제: OLS와 GLS 비교","residual df (n - 2)",96
-"GLS 예제: OLS와 GLS 비교","LRT chi-square (rho = 0)",89.6455077408247
-"GLS 예제: OLS와 GLS 비교","LRT p",2.84894954404075e-21
-"GLS 예제: OLS와 GLS 비교","lag-1 autocorrelation after GLS transform",0.193973010770319
-"GLS 예제: OLS와 GLS 비교","covariance cells n^2",9604
+"효율 교정 예제: GLS와 상관을 무시한 WLS","WLS: eff_hat at 661.7 keV",0.00131377888268453
+"효율 교정 예제: GLS와 상관을 무시한 WLS","WLS: relative SE (%) with sigma^2 = 1",1.15645912452272
+"효율 교정 예제: GLS와 상관을 무시한 WLS","GLS (u_A = 1%): eff_hat at 661.7 keV",0.00131365113190144
+"효율 교정 예제: GLS와 상관을 무시한 WLS","GLS (u_A = 1%): relative SE (%)",1.37349073626431
+"효율 교정 예제: GLS와 상관을 무시한 WLS","GLS (u_A = 1%): max |GLS/WLS curve - 1| (%)",0.0643701953046305
+"효율 교정 예제: GLS와 상관을 무시한 WLS","notes: energy of that maximum (keV)",238.255402114873
+"효율 교정 예제: GLS와 상관을 무시한 WLS","notes: WLS relative SE (%) with sigma2_hat",0.437880165590136
+"효율 교정 예제: GLS와 상관을 무시한 WLS","notes: sigma2_hat",0.14336725602104
+"효율 교정 예제: GLS와 상관을 무시한 WLS","notes: D part of the GLS relative SE (%)",0.941528970666359
+"효율 교정 예제: GLS와 상관을 무시한 WLS","notes: sandwich relative SE (%) of the WLS reading under Sigma",1.38695376143868
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 0.5%: relative SE at 661.7 keV (%)",1.21740358253505
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 1.0%: relative SE at 661.7 keV (%)",1.37349073626431
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 1.3%: relative SE at 661.7 keV (%)",1.48030012086052
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 0.5%: max curve shift (%)",0.0113381141741198
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 1.0%: max curve shift (%)",0.0643701953046305
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 1.3%: max curve shift (%)",0.212582846384757
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 0 (WLS): X2",1.43367256021035
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 0.5%: X2_GLS",1.48171121731189
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 1.0%: X2_GLS",1.71449648817324
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A = 1.3%: X2_GLS",2.32477495981456
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","u_A limit: min u (%)",1.5
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","uncertainty not rising with u_A: from (keV)",134.005704288038
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","uncertainty not rising with u_A: to (keV)",239.425129324562
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","notes: u_A = 0.5%: GLS below WLS from (keV)",136.155739036688
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","notes: u_A = 1.0%: GLS below WLS from (keV)",135.656535378975
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","notes: u_A = 1.3%: GLS below WLS from (keV)",134.993776457
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","notes: u_A = 0.5%: GLS below WLS to (keV)",235.933064113116
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","notes: u_A = 1.0%: GLS below WLS to (keV)",236.22211388461
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","notes: u_A = 1.3%: GLS below WLS to (keV)",237.672683300423
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","notes: u_A (%) where X2_GLS = chi2(10) lower 5% point",1.43870709462695
+"효율 교정 예제: 공통 성분 $u_A$ 의 가정","notes: u_A (%) where X2_GLS = 10",1.49373772429764

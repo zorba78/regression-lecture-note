@@ -128,8 +128,8 @@ def main():
             sys.exit(f"{src.name}: published copy carries no speaker notes")
 
     # docs/data is written by export-data.R; this only checks it is there.
-    expected = ["ice.csv", "galton.csv", "trees.csv", "lake-huron.csv",
-                "gala.csv", "physical-measurement.csv"]
+    expected = ["ice.csv", "galton.csv", "trees.csv", "gala.csv",
+                "physical-measurement.csv", "efficiency-calibration.csv"]
     missing = [f for f in expected if not (DOCS / "data" / f).exists()]
     if missing:
         print(f"  WARNING missing data files: {missing} — run export-data.R")

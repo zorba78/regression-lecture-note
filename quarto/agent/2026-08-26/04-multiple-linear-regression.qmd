@@ -50,9 +50,9 @@ editor_options:
 ### <i class="fa-solid fa-question"></i> 질문
 
 ::: {.callout-note appearance="minimal"}
-<i class="fa-solid fa-link"></i> **앞 장에서 여기까지**: 온도 하나로 $R^2=0.602$ 만큼 설명. 
+<i class="fa-solid fa-link"></i> **Review**: 온도 하나로 $R^2=0.602$ 만큼 설명. 
 
-<i class="fa-solid fa-circle-question"></i> **이 장의 질문**: 설명변수를 여러 개인 경우 계수를 어떻게 읽고, 얼마나 믿을 수 있는가?
+<i class="fa-solid fa-circle-question"></i> **Question**: 설명변수를 여러 개인 경우 계수를 어떻게 읽고, 얼마나 믿을 수 있는가?
 :::
 
 ::: {.highlight-box}
@@ -99,7 +99,7 @@ editor_options:
 <ul>
 <li>한 행 = 4주짜리 관측 기간 하나 = 회귀식 한 줄. 그런 행이 모두 30개</li>
 <li>`IC` 열이 통째로 반응변수 벡터, `price`·`income`·`temp` 열이 설명변수 $x_{i1},x_{i2},x_{i3}$</li>
-<li>이 표를 숫자 격자로 그대로 옮긴 것이 뒤에 나올 설계행렬</li>
+<li>이 표를 숫자 격자로 그대로 옮긴 것이 뒤에 나올 설계행렬(design matrix)</li>
 </ul>
 :::
 

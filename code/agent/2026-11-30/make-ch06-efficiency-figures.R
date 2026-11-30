@@ -32,6 +32,15 @@
 #                                                  (b) deviation from the WLS curve
 #                 fig-e06-wresid-quartic.png       weighted residuals, WLS quartic
 #                 fig-e06-wresid-compare.png       weighted residuals, cubic vs quartic
+#                 fig-e06-gls-uncertainty.png      relative uncertainty of the
+#                                                  efficiency read off the curve,
+#                                                  WLS vs GLS (Sigma = D + u_A^2 J)
+#
+#               Revised 2026-12-01: the single-source GLS check (u_A = 1 % as a
+#               test value) became the GLS example of the deck (it replaces the
+#               Lake Huron slides): assumed u_A = 0.5, 1.0, 1.3 %, two computing
+#               paths (matrix formula, Cholesky transform + lm), curve shift,
+#               reading at 661.7 keV, X2 of the GLS fit, and figure 4.
 #               Run   : Rscript code/agent/2026-11-30/make-ch06-efficiency-figures.R
 # File        : make-ch06-efficiency-figures.R
 
@@ -41,7 +50,8 @@ dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 ## ---- palette (same values as code/agent/2026-11-26/make-ch06-physics-figures.R)
 COL_BLUE   <- "#2a78d6"   # OLS
 COL_ORANGE <- "#eb6834"   # WLS quartic
-INK        <- "#0b0b0b"
+COL_AQUA   <- "#1baf7a"   # GLS (figure 4)
+INK       <- "#0b0b0b"
 INK2       <- "#52514e"   # also used for the cubic
 GRID_C     <- "#e1e0d9"
 
@@ -172,26 +182,91 @@ sig <- summary(wls4)$sigma
 cat(sprintf("\nE0 = %.1f keV: eff_hat = %.4e, relative SE %.3f%% (sigma^2 = 1), %.3f%% (sigma^2 estimated)\n",
             E0, exp(pr$fit), 100 * pr$se.fit / sig, 100 * pr$se.fit))
 
-## ---- check 4: one shared component (speaker notes of the correlation slide) -------
+## ---- GLS with one shared component (slides 효율 교정 예제: GLS와 상관을 무시한 WLS,
+## ---- 효율 교정 예제: 공통 성분 u_A 의 가정) ---------------------------------------
 # Lepy (2018), slide 21: Cov(ln eff_i, ln eff_j) = (u_N,i^2 + u_I,i^2) delta_ij + u_A^2,
-# i.e. Sigma = D + u_A^2 11' when every point comes from one source of activity A.
-# Algebra (Sherman-Morrison, with the intercept column 1 = X e1 in the model):
-#   GLS with Sigma gives the same coefficients as WLS with D, and
-#   Var_GLS(beta_hat) = (X'D^-1 X)^-1 + u_A^2 e1 e1',
-# so every value read off the curve gets the full u_A^2 added to its variance.
-# The split of u_i into D and u_A is not given in the source; the values below
-# (u_A = 1 %, D = u^2 - u_A^2) are arbitrary and serve only to check the algebra.
-Xm <- model.matrix(wls4)
-uA <- 0.01
-D  <- diag(u^2 - uA^2)
-Sg <- D + uA^2                                   # adds uA^2 to every cell
-b_gls <- solve(t(Xm) %*% solve(Sg) %*% Xm, t(Xm) %*% solve(Sg) %*% y)
-b_wlD <- solve(t(Xm) %*% solve(D) %*% Xm,  t(Xm) %*% solve(D) %*% y)
-V_gls <- solve(t(Xm) %*% solve(Sg) %*% Xm)
-V_wlD <- solve(t(Xm) %*% solve(D) %*% Xm)
-stopifnot(max(abs(b_gls - b_wlD)) < 1e-10,
-          max(abs(V_gls - V_wlD - diag(c(uA^2, rep(0, 4))))) < 1e-12)
-cat("check 4 passed: GLS = WLS(D) coefficients, Var_GLS = Var_WLS(D) + u_A^2 e1 e1'\n")
+# i.e. Sigma = D + u_A^2 J (J = n x n matrix of ones) when every point comes from
+# one source of activity A. With u_i the recorded total relative uncertainty,
+# D = diag(u_i^2 - u_A^2), so the diagonal of Sigma is still u_i^2.
+# sigma^2 = 1 throughout (the u_i are taken at face value, as for the 1.16 %
+# reading above).
+# Algebra (Sherman-Morrison, with the intercept column 1 = X e1 in the model,
+# and D positive definite, i.e. u_A < min u_i = 1.5 %):
+#   beta_GLS = (X'D^-1 X)^-1 X'D^-1 y              (= WLS with weights 1/(u_i^2 - u_A^2))
+#   Var(beta_GLS) = (X'D^-1 X)^-1 + u_A^2 e1 e1'
+#   Var(ln eff_hat(E0)) = x0'(X'D^-1 X)^-1 x0 + u_A^2  (first element of x0 is 1)
+#   X2_GLS = e' Sigma^-1 e = sum e_i^2 / (u_i^2 - u_A^2)   (because 1'D^-1 e = 0)
+# The source does not give the split of u_i into D and u_A. The values of u_A
+# below are ASSUMED (0.5, 1.0, 1.3 %; 1.0 % is the value used on the slide) and
+# are not properties of the data.
+# Two computing paths are compared for every u_A:
+#   path 1: the matrix formula with Sigma^-1;
+#   path 2: Cholesky Sigma = R'R, transform y* = R'^-1 y, X* = R'^-1 X, then
+#           ordinary least squares on (X*, y*) by lm(); its unscaled covariance
+#           (X*'X*)^-1 is the GLS covariance with sigma^2 = 1.
+Xm  <- model.matrix(wls4)                        # columns 1, xc, ..., xc^4
+x0  <- c(1, (log(E0) - lx0)^(1:4))               # reading point 661.7 keV
+Gm  <- cbind(1, g, g^2, g^3, g^4)                # grid over 121.8-1408 keV
+se_grid <- function(V) sqrt(rowSums((Gm %*% V) * Gm))   # SE of ln eff_hat on the grid
+V_wls  <- solve(t(Xm) %*% (Xm / u^2))            # WLS (w = 1/u^2), independence assumed
+b_wls  <- solve(t(Xm) %*% (Xm / u^2), t(Xm) %*% (y / u^2))
+se_wls <- se_grid(V_wls)
+A_wls  <- (Xm / u^2) %*% V_wls                   # ln eff_hat(E0) = sum_i a_i(E0) y_i, a = A x0
+uA_set <- c(0.005, 0.01, 0.013)
+gls_tab <- NULL; se_gls <- list()
+for (uA in uA_set) {
+  Dv <- u^2 - uA^2
+  stopifnot(all(Dv > 0))                         # D positive definite needs u_A < min u_i
+  Sg <- diag(Dv) + uA^2                          # Sigma = D + u_A^2 J
+  Si <- solve(Sg)
+  V_g <- solve(t(Xm) %*% Si %*% Xm)              # path 1
+  b_g <- V_g %*% t(Xm) %*% Si %*% y
+  R   <- chol(Sg)                                # path 2
+  ys  <- backsolve(R, y,  transpose = TRUE)
+  Xs  <- backsolve(R, Xm, transpose = TRUE)
+  m2  <- lm(ys ~ Xs - 1)
+  V_2 <- summary(m2)$cov.unscaled
+  V_D <- solve(t(Xm) %*% (Xm / Dv))              # WLS with weights 1/(u_i^2 - u_A^2)
+  b_D <- V_D %*% t(Xm) %*% (y / Dv)
+  e_g <- y - Xm %*% b_g
+  stopifnot(max(abs(b_g - coef(m2))) < 1e-10, max(abs(V_g - V_2)) < 1e-12,
+            max(abs(b_g - b_D)) < 1e-10,
+            max(abs(V_g - V_D - diag(c(uA^2, rep(0, 4))))) < 1e-12,
+            abs(c(t(e_g) %*% Si %*% e_g) - sum(e_g^2 / Dv)) < 1e-10)
+  se_gls[[as.character(uA)]] <- se_grid(V_g)
+  dcurve <- 100 * (exp(Gm %*% (b_g - b_wls)) - 1)   # GLS curve relative to WLS(1/u^2)
+  kk <- which.max(abs(dcurve))
+  sand <- sqrt(c(t(A_wls %*% x0) %*% Sg %*% (A_wls %*% x0)))  # true SE of the WLS reading
+  low  <- exp(g + lx0)[se_gls[[as.character(uA)]] < se_wls]
+  gls_tab <- rbind(gls_tab, data.frame(
+    uA_pct = 100 * uA,
+    eff_hat_661 = exp(sum(x0 * b_g)),
+    relSE_661_pct = 100 * sqrt(c(t(x0) %*% V_g %*% x0)),
+    relSE_661_Dpart_pct = 100 * sqrt(c(t(x0) %*% V_D %*% x0)),
+    sandwich_WLS_661_pct = 100 * sand,
+    max_curve_shift_pct = abs(dcurve[kk]), shift_at_keV = exp(g[kk] + lx0),
+    X2_GLS = sum(e_g^2 / Dv), lower_p_X2 = pchisq(sum(e_g^2 / Dv), df4),
+    GLS_below_WLS_from_keV = min(low), GLS_below_WLS_to_keV = max(low)))
+}
+cat("\nGLS checks passed for every u_A: path 1 = path 2 (Cholesky + lm), GLS = WLS(D),",
+    "Var_GLS = Var_WLS(D) + u_A^2 e1 e1', X2_GLS = sum e^2/(u^2 - u_A^2)\n")
+cat(sprintf("WLS (w = 1/u^2, independence): eff_hat(661.7) = %.4e, relative SE %.4f%%, X2 %.4f\n",
+            exp(sum(x0 * b_wls)), 100 * sqrt(c(t(x0) %*% V_wls %*% x0)), X2))
+print(signif(gls_tab, 4), row.names = FALSE)
+# energies where the uncertainty does NOT rise steadily with u_A = 0, 0.5, 1.0, 1.3 %
+not_rising <- apply(cbind(se_wls, do.call(cbind, se_gls)), 1, function(s) any(diff(s) <= 0))
+cat(sprintf("uncertainty rises with u_A everywhere except %.1f-%.1f keV\n",
+            min(exp(g + lx0)[not_rising]), max(exp(g + lx0)[not_rising])))
+# u_A at which X2_GLS would reach df = 10 and the lower 5 % point of chi2(10)
+X2_of <- function(uA) {
+  Dv <- u^2 - uA^2
+  b  <- solve(t(Xm) %*% (Xm / Dv), t(Xm) %*% (y / Dv))
+  sum((y - Xm %*% b)^2 / Dv)
+}
+cat(sprintf("X2_GLS = %.3f (chi2(10) lower 5%% point) at u_A = %.3f%%; X2_GLS = 10 at u_A = %.3f%%\n",
+            qchisq(0.05, df4),
+            100 * uniroot(function(a) X2_of(a) - qchisq(0.05, df4), c(0.013, 0.01499), tol = 1e-12)$root,
+            100 * uniroot(function(a) X2_of(a) - df4, c(0.013, 0.0149999), tol = 1e-12)$root))
 
 ## ---- figure 1: OLS vs WLS quartics ----------------------------------------------------
 Eg <- exp(g + lx0)
@@ -260,6 +335,34 @@ open_png("fig-e06-wresid-compare.png", w = 2200, h = 1000, res = 270)
 par(mfrow = c(1, 2))
 resid_panel(rw(wls3), "(a) Cubic", INK2, pcex = 1.2)
 resid_panel(rw(wls4), "(b) Quartic", COL_ORANGE, pcex = 1.2)
+dev.off()
+
+## ---- figure 4: uncertainty of the efficiency read off the curve, WLS vs GLS -------------
+# Relative standard uncertainty of eff_hat(E) (= SE of ln eff_hat, delta method)
+# over the calibrated range, sigma^2 = 1. Orange dashed: WLS with w = 1/u^2 and
+# independent points (the 1.16 % reading). Aqua: GLS with Sigma = D + u_A^2 J for
+# the three assumed u_A. Ticks on the energy axis mark the 15 calibration energies.
+open_png("fig-e06-gls-uncertainty.png", w = 2000, h = 1000, res = 230)
+par(mar = c(4.5, 4.8, 3, 1), col.axis = INK2, col.lab = INK, fg = INK2)
+y_max <- 100 * max(se_wls, unlist(se_gls))
+# the y axis starts at 0.5 % so that the gaps between the curves stay readable
+plot(Eg, 100 * se_wls, log = "x", type = "n", xaxt = "n", ylim = c(0.5, y_max * 1.05),
+     main = "Uncertainty of the efficiency read off the curve",
+     xlab = "Energy (keV)", ylab = "Relative standard uncertainty (%)")
+axis(1, at = x_ticks, labels = x_ticks)
+abline(v = x_ticks, h = seq(0.5, 3, 0.5), col = GRID_C)
+abline(v = E0, col = INK2, lty = 3)
+text(E0, 0.62, "661.7 keV", pos = 4, cex = 0.8, col = INK)
+rug(E, col = INK, lwd = 1.5, ticksize = 0.03)
+gls_lty <- c(3, 1, 4)
+for (j in seq_along(uA_set)) lines(Eg, 100 * se_gls[[j]], col = COL_AQUA, lwd = 3, lty = gls_lty[j])
+lines(Eg, 100 * se_wls, col = COL_ORANGE, lwd = 3, lty = 2)
+# plotmath subscript for u_A, so that no underscore (code-like text) appears
+legend("topright", bty = "n", lwd = 3, lty = c(2, gls_lty),
+       col = c(COL_ORANGE, rep(COL_AQUA, 3)), text.col = INK, cex = 0.85,
+       legend = c(expression("WLS, points independent"),
+                  sapply(100 * uA_set, function(a)
+                    as.expression(bquote("GLS, " * u[A] == .(sprintf("%.1f%%", a)))))))
 dev.off()
 
 cat("\nfigures written to", out_dir, "\n")

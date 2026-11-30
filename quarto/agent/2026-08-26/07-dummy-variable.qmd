@@ -50,7 +50,7 @@ editor_options:
 ### <i class="fa-solid fa-lightbulb"></i> 복습: 변수의 유형
 
 ::: {.callout-note appearance="minimal"}
-<i class="fa-solid fa-link"></i> **앞 장에서 여기까지**: 관측별 신뢰도를 가중치로 반영. <i class="fa-solid fa-circle-question"></i> **이 장의 질문**: 숫자가 아닌 범주 정보를 설계행렬에 어떻게 넣는가
+<i class="fa-solid fa-link"></i> **Review**: 관측별 신뢰도를 가중치로 반영. <i class="fa-solid fa-circle-question"></i> **Question**: 숫자가 아닌 범주 정보를 설계행렬에 어떻게 넣는가
 :::
 
 ::: {.callout-tip appearance="minimal"}

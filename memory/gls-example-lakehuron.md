@@ -5,6 +5,9 @@ metadata:
   type: project
 ---
 
+**2026-12-01 갱신: 이 예제는 06장에서 삭제됐다.** 사용자 결정으로 GLS 예제를 감마선 효율 교정 자료(Lépy 2018, 152Eu 15점; Σ = D + u_A² J, u_A 는 가정값)로 바꿨고 자기상관은 GLS 정의 슬라이드에 한 줄만 남겼다. 아래 내용은 옛 기록이다. `docs/data/lake-huron.csv` 와 자료 안내 페이지의 항목도 2026-12-01 사용자 지시로 삭제했다.
+
+
 06장(Weighted Regression)의 GLS 예제는 **`datasets::LakeHuron`**(1875–1972 연간 수위, n=98)이다. `level ~ year` 추세 추정에서:
 
 - DW = 0.4395, exact $p$ = 1.0e-22, 잔차 ACF lag 1–3 = 0.762 / 0.464 / 0.261

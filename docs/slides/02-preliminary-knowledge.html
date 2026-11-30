@@ -1045,7 +1045,7 @@ display:block!important;
 <div class="callout-content">
 <ul>
 <li>회귀 = 조건부 기댓값 <span class="math inline">\(E(Y \mid X = x)\)</span></li>
-<li><strong>질문</strong>: 조건부 기댓값을 계산하기 위해 필요한 수학적, 통계학적 도구는?</li>
+<li><strong>Question</strong>: 조건부 기댓값을 계산하기 위해 필요한 수학적, 통계학적 도구는?</li>
 </ul>
 </div>
 </div>
@@ -1931,10 +1931,11 @@ display:block!important;
 <div class="callout-body">
 <div class="callout-content">
 <p><i class="fa-solid fa-circle-check"></i> <strong>직접 확인</strong></p>
-<p><span class="math display">\[\mathbf J=\frac12\begin{pmatrix}1&amp;1\\ 1&amp;1\end{pmatrix}
+<p><span class="math inline">\(\mathbf J\)</span>: 원소가 모두 1인 <span class="math inline">\(n\times n\)</span> 행렬. <span class="math inline">\(n=2\)</span> 이면</p>
+<p><span class="math display">\[\tfrac12\mathbf J=\frac12\begin{pmatrix}1&amp;1\\ 1&amp;1\end{pmatrix}
 \;\Longrightarrow\;
-\mathbf J^2=\frac14\begin{pmatrix}2&amp;2\\ 2&amp;2\end{pmatrix}=\mathbf J\]</span></p>
-<p><span class="math inline">\(\operatorname{tr}(\mathbf J)=\tfrac12+\tfrac12=1\)</span>. 앞 슬라이드의 <span class="math inline">\(\mathbf q_1\mathbf q_1^\top\)</span> 과 같은 행렬이며, 고윳값은 <span class="math inline">\(1,\,0\)</span></p>
+\big(\tfrac12\mathbf J\big)^2=\frac14\begin{pmatrix}2&amp;2\\ 2&amp;2\end{pmatrix}=\tfrac12\mathbf J\]</span></p>
+<p><span class="math inline">\(\operatorname{tr}(\tfrac12\mathbf J)=\tfrac12+\tfrac12=1\)</span>. 앞 슬라이드의 <span class="math inline">\(\mathbf q_1\mathbf q_1^\top\)</span> 과 같은 행렬이며, 고윳값은 <span class="math inline">\(1,\,0\)</span></p>
 </div>
 </div>
 </div>
@@ -1966,7 +1967,7 @@ display:block!important;
 </div>
 <aside class="notes">
 <p>멱등이라는 말이 낯설 것입니다. 같은 일을 두 번 해도 한 번 한 것과 결과가 같다는 뜻입니다. 예를 들어 사진을 흑백으로 바꾸는 일이 그렇습니다. 이미 흑백이 된 사진을 다시 흑백으로 바꿔도 달라지는 것이 없습니다. 그림자도 마찬가지입니다. 물건의 그림자를 바닥에 만들어 놓고 그 그림자에 다시 빛을 비추면 어떻게 될까요? 이미 바닥에 납작하게 붙어 있으니 그대로입니다. 그것이 멱등입니다.</p>
-<p>왼쪽 상자의 J로 확인해 보겠습니다. 네 칸이 모두 2분의 1인 행렬을 제곱하면 자기 자신이 그대로 나옵니다. 오른쪽 상자도 봐 주십시오. A가 멱등이면 I 빼기 A도 멱등입니다. 전개해서 A 제곱 자리에 A를 넣으면 저절로 정리됩니다. 그림자와 그림자가 아닌 나머지, 둘 다 멱등이라는 뜻입니다.</p>
+<p>왼쪽 상자로 확인해 보겠습니다. J는 원소가 모두 1인 행렬을 가리키는 기호인데, 이것을 2로 나눈 행렬, 곧 네 칸이 모두 2분의 1인 행렬을 제곱하면 자기 자신이 그대로 나옵니다. 오른쪽 상자도 봐 주십시오. A가 멱등이면 I 빼기 A도 멱등입니다. 전개해서 A 제곱 자리에 A를 넣으면 저절로 정리됩니다. 그림자와 그림자가 아닌 나머지, 둘 다 멱등이라는 뜻입니다.</p>
 <p>여기에서 앞 슬라이드의 대각합이 다시 나옵니다. 멱등행렬의 고윳값은 0 아니면 1밖에 없습니다. 제곱해도 자기 자신인 수는 0과 1뿐이기 때문입니다. 대각합은 고윳값을 더한 값이니 결국 1이 몇 개냐를 세는 셈이고, 그것이 사영하고 남는 차원의 수입니다.</p>
 <p>회귀에서는 적합값을 만드는 모자행렬이 바로 이 멱등행렬입니다. 대각합이 4인데 우리가 추정한 계수의 개수와 정확히 같습니다. 그리고 남은 26이 잔차의 자유도이고, 뒤에서 볼 카이제곱분포의 자유도 26이 여기에서 나옵니다. 모자행렬 자체는 다중회귀 장에서 그림과 함께 다시 다루겠습니다.</p>
 <style type="text/css">

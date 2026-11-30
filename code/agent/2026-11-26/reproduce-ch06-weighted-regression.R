@@ -14,8 +14,8 @@
 #                   Monte Carlo seed 20261126)
 #                 - code/agent/2026-11-26/make-ch06-physics-figures.R (4 physics figures)
 #                 - code/agent/2026-11-30/make-ch06-efficiency-figures.R (efficiency
-#                   example: numbers, 3 figures, rounding Monte Carlo seed 20261130)
-#                 - code/agent/2026-08-28/gls-lakehuron-autocorrelation.R
+#                   example: numbers, 4 figures, rounding Monte Carlo seed 20261130,
+#                   GLS with Sigma = D + u_A^2 J for assumed u_A)
 #
 #               Data:
 #                 - docs/data/physical-measurement.csv : alr4::physics (Weisberg
@@ -28,7 +28,6 @@
 #                   Lepy, M.-C. (2018), Fitting in gamma-ray spectrometry, ICRM
 #                   GSWG course material, LNE-LNHB (no licence statement, so the
 #                   values are kept in the script and not exported to docs/data)
-#                 - datasets::LakeHuron (base R; Brockwell & Davis 1991, p. 555)
 #                 - simulated data (heteroscedasticity figure)
 #
 #               Outputs (only under output/agent/2026-11-26/reproduce/ch06/; the
@@ -38,7 +37,7 @@
 #                 fig-p06-physics-wresid-linear.png, fig-p06-physics-quadratic.png,
 #                 fig-p06-physics-wresid-compare.png,
 #                 fig-e06-efficiency-ols-wls.png, fig-e06-wresid-quartic.png,
-#                 fig-e06-wresid-compare.png, fig-m06-gls-lakehuron.png,
+#                 fig-e06-wresid-compare.png, fig-e06-gls-uncertainty.png,
 #                 tab-ch06-numbers.csv (columns slide, quantity, value)
 #
 #               Revised 2026-11-30 (second revision): the four simulated
@@ -49,17 +48,24 @@
 #               their place. The deck's old attenuation PNGs and
 #               code/agent/2026-08-24/make-attenuation-figures.R are kept.
 #
+#               Revised 2026-12-01 (third revision): the two Lake Huron GLS slides
+#               (GLS 예제: ...) were replaced in the deck by two GLS slides on the
+#               efficiency data (효율 교정 예제: GLS와 상관을 무시한 WLS / 공통 성분
+#               $u_A$ 의 가정), so the Lake Huron blocks, their figure
+#               fig-m06-gls-lakehuron.png and library(nlme) were removed and the
+#               efficiency GLS blocks added. code/agent/2026-08-28/gls-lakehuron-
+#               autocorrelation.R and output/agent/2026-08-28/fig-m06-gls-lakehuron.png
+#               are kept.
+#
 #               Run   : from the project root,
 #                       Rscript code/agent/2026-11-26/reproduce-ch06-weighted-regression.R
 # File        : reproduce-ch06-weighted-regression.R
-
-library(nlme)    # gls() for the Lake Huron example; lmtest is called with ::
 
 out_dir <- "output/agent/2026-11-26/reproduce/ch06"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## Palette shared by make-lecture-figures.R, make-ch06-physics-figures.R and
-## make-ch06-efficiency-figures.R (the Lake Huron figure uses its own hex codes)
+## make-ch06-efficiency-figures.R
 COL_BLUE   <- "#2a78d6"
 COL_ORANGE <- "#eb6834"
 COL_RED    <- "#e34948"
@@ -615,190 +621,137 @@ local({
   dev.off()
 
   ## ==========================================================================
-  ## Slide: 효율 교정 예제: 상관된 교정점과 GLS
-  ## Efficiency read at 661.7 keV and its relative standard uncertainty
-  ## sqrt(x0'(X'WX)^{-1}x0) with sigma^2 = 1 (and, for the notes, with
-  ## sigma2_hat). Check of the single-source algebra behind the notes:
-  ## Sigma = D + u_A^2 11' gives GLS = WLS(D) and Var_GLS = Var_WLS(D) + u_A^2 e1 e1'
-  ## (u_A = 1 % is an arbitrary test value, not a property of the data).
-  ## The 24-point numbers 0.337 % and 0.536 % are quoted from the source
-  ## (slides 17 and 22) and are not recomputed.
+  ## Slide with no data-derived result (skipped): 효율 교정 예제: 상관된 교정점과 GLS
+  ## (covariance structure Sigma = D + u_A^2 J quoted from the source, slide 21)
+  ## Slide with no data-derived result (skipped): 일반화최소제곱(GLS): 정의와 WLS와의 관계
   ## ==========================================================================
-  pr  <- predict(wls4, data.frame(xc = log(661.7) - lx0), se.fit = TRUE)
+
+  ## ==========================================================================
+  ## Slide: 효율 교정 예제: GLS와 상관을 무시한 WLS
+  ## Efficiency read at 661.7 keV and its relative standard uncertainty with
+  ## sigma^2 = 1: WLS (w = 1/u^2, points independent) and GLS with
+  ## Sigma = D + u_A^2 J, D = diag(u^2 - u_A^2), u_A = 1.0 % (an ASSUMED value;
+  ## the source does not give the split of u_i). GLS is computed two ways
+  ## (matrix formula; Cholesky transform + lm) and checked against the
+  ## single-source identity GLS = WLS(D), Var_GLS = Var_WLS(D) + u_A^2 e1 e1'.
+  ## The notes also quote sigma2_hat-based WLS uncertainty, the D part of the
+  ## GLS variance, the true (sandwich) uncertainty of the WLS reading under
+  ## Sigma, and the largest shift of the GLS curve from the WLS curve.
+  ## (From code/agent/2026-11-30/make-ch06-efficiency-figures.R.)
+  ## ==========================================================================
+  Xm  <- model.matrix(wls4)
+  E0  <- 661.7
+  x0  <- c(1, (log(E0) - lx0)^(1:4))
+  Gm  <- cbind(1, g, g^2, g^3, g^4)
+  se_grid <- function(V) sqrt(rowSums((Gm %*% V) * Gm))
+  V_wls  <- solve(t(Xm) %*% (Xm / u^2))
+  b_wls  <- solve(t(Xm) %*% (Xm / u^2), t(Xm) %*% (y / u^2))
+  se_wls <- se_grid(V_wls)
+  A_wls  <- (Xm / u^2) %*% V_wls
+  pr  <- predict(wls4, data.frame(xc = log(E0) - lx0), se.fit = TRUE)
   sig <- summary(wls4)$sigma
-  Xm <- model.matrix(wls4); uA <- 0.01
-  D  <- diag(u^2 - uA^2); Sg <- D + uA^2
-  b_gls <- solve(t(Xm) %*% solve(Sg) %*% Xm, t(Xm) %*% solve(Sg) %*% y)
-  b_wlD <- solve(t(Xm) %*% solve(D) %*% Xm,  t(Xm) %*% solve(D) %*% y)
-  V_gls <- solve(t(Xm) %*% solve(Sg) %*% Xm)
-  V_wlD <- solve(t(Xm) %*% solve(D) %*% Xm)
-  stopifnot(max(abs(b_gls - b_wlD)) < 1e-10,
-            max(abs(V_gls - V_wlD - diag(c(uA^2, rep(0, 4))))) < 1e-12)
-  cat("single-source algebra checked: GLS = WLS(D), Var_GLS = Var_WLS(D) + u_A^2 e1 e1'\n")
-  rec("효율 교정 예제: 상관된 교정점과 GLS",
-      c("eff_hat at 661.7 keV", "relative SE (%) with sigma^2 = 1",
-        "notes: relative SE (%) with sigma2_hat"),
-      c(exp(pr$fit), 100 * pr$se.fit / sig, 100 * pr$se.fit))
+  stopifnot(abs(pr$se.fit / sig - sqrt(c(t(x0) %*% V_wls %*% x0))) < 1e-12)
+  uA_set <- c(0.005, 0.01, 0.013)
+  gls_tab <- NULL; se_gls <- list()
+  for (uA in uA_set) {
+    Dv <- u^2 - uA^2
+    stopifnot(all(Dv > 0))                       # u_A < min u_i
+    Sg <- diag(Dv) + uA^2                        # Sigma = D + u_A^2 J
+    Si <- solve(Sg)
+    V_g <- solve(t(Xm) %*% Si %*% Xm)            # path 1: matrix formula
+    b_g <- V_g %*% t(Xm) %*% Si %*% y
+    R   <- chol(Sg)                              # path 2: Cholesky transform + lm
+    ys  <- backsolve(R, y,  transpose = TRUE)
+    Xs  <- backsolve(R, Xm, transpose = TRUE)
+    m2  <- lm(ys ~ Xs - 1)
+    V_D <- solve(t(Xm) %*% (Xm / Dv))
+    b_D <- V_D %*% t(Xm) %*% (y / Dv)
+    e_g <- y - Xm %*% b_g
+    stopifnot(max(abs(b_g - coef(m2))) < 1e-10,
+              max(abs(V_g - summary(m2)$cov.unscaled)) < 1e-12,
+              max(abs(b_g - b_D)) < 1e-10,
+              max(abs(V_g - V_D - diag(c(uA^2, rep(0, 4))))) < 1e-12,
+              abs(c(t(e_g) %*% Si %*% e_g) - sum(e_g^2 / Dv)) < 1e-10)
+    se_gls[[as.character(uA)]] <- se_grid(V_g)
+    dcurve <- 100 * (exp(Gm %*% (b_g - b_wls)) - 1)
+    kk <- which.max(abs(dcurve))
+    low <- exp(g + lx0)[se_gls[[as.character(uA)]] < se_wls]
+    gls_tab <- rbind(gls_tab, data.frame(
+      uA = uA, eff = exp(sum(x0 * b_g)),
+      rse = 100 * sqrt(c(t(x0) %*% V_g %*% x0)),
+      rse_D = 100 * sqrt(c(t(x0) %*% V_D %*% x0)),
+      rse_sand = 100 * sqrt(c(t(A_wls %*% x0) %*% Sg %*% (A_wls %*% x0))),
+      shift = abs(dcurve[kk]), shift_E = exp(g[kk] + lx0),
+      X2 = sum(e_g^2 / Dv), low_from = min(low), low_to = max(low)))
+  }
+  cat("\nGLS checks passed: matrix formula = Cholesky + lm, GLS = WLS(D),",
+      "Var_GLS = Var_WLS(D) + u_A^2 e1 e1', X2_GLS = sum e^2/(u^2 - u_A^2)\n")
+  b1 <- gls_tab[gls_tab$uA == 0.01, ]
+  rec("효율 교정 예제: GLS와 상관을 무시한 WLS",
+      c("WLS: eff_hat at 661.7 keV", "WLS: relative SE (%) with sigma^2 = 1",
+        "GLS (u_A = 1%): eff_hat at 661.7 keV", "GLS (u_A = 1%): relative SE (%)",
+        "GLS (u_A = 1%): max |GLS/WLS curve - 1| (%)",
+        "notes: energy of that maximum (keV)",
+        "notes: WLS relative SE (%) with sigma2_hat", "notes: sigma2_hat",
+        "notes: D part of the GLS relative SE (%)",
+        "notes: sandwich relative SE (%) of the WLS reading under Sigma"),
+      c(exp(pr$fit), 100 * pr$se.fit / sig, b1$eff, b1$rse, b1$shift, b1$shift_E,
+        100 * pr$se.fit, sig^2, b1$rse_D, b1$rse_sand))
+
+  ## ==========================================================================
+  ## Slide: 효율 교정 예제: 공통 성분 $u_A$ 의 가정
+  ## Table for u_A = 0 (WLS), 0.5, 1.0, 1.3 %: relative SE at 661.7 keV, largest
+  ## shift of the GLS curve from the WLS curve, X2 of the GLS fit (df = 10);
+  ## energy range where the GLS uncertainty is below the WLS one; u_A at which
+  ## X2_GLS reaches the chi2(10) lower 5 % point and df = 10.
+  ## Figure fig-e06-gls-uncertainty.png. The 24-point numbers 0.337 % and
+  ## 0.536 % are quoted from the source (slides 17 and 22), not recomputed.
+  ## ==========================================================================
+  X2_of <- function(uA) {
+    Dv <- u^2 - uA^2
+    b  <- solve(t(Xm) %*% (Xm / Dv), t(Xm) %*% (y / Dv))
+    sum((y - Xm %*% b)^2 / Dv)
+  }
+  df4 <- n - 5
+  # energies where the uncertainty does not rise steadily with u_A = 0, 0.5, 1.0, 1.3 %
+  not_rising <- apply(cbind(se_wls, do.call(cbind, se_gls)), 1, function(s) any(diff(s) <= 0))
+  rec("효율 교정 예제: 공통 성분 $u_A$ 의 가정",
+      c(sprintf("u_A = %.1f%%: relative SE at 661.7 keV (%%)", 100 * gls_tab$uA),
+        sprintf("u_A = %.1f%%: max curve shift (%%)", 100 * gls_tab$uA),
+        "u_A = 0 (WLS): X2", sprintf("u_A = %.1f%%: X2_GLS", 100 * gls_tab$uA),
+        "u_A limit: min u (%)",
+        "uncertainty not rising with u_A: from (keV)", "uncertainty not rising with u_A: to (keV)",
+        sprintf("notes: u_A = %.1f%%: GLS below WLS from (keV)", 100 * gls_tab$uA),
+        sprintf("notes: u_A = %.1f%%: GLS below WLS to (keV)", 100 * gls_tab$uA),
+        "notes: u_A (%) where X2_GLS = chi2(10) lower 5% point",
+        "notes: u_A (%) where X2_GLS = 10"),
+      c(gls_tab$rse, gls_tab$shift, X2_of(0), gls_tab$X2, min(u_pct),
+        min(Eg[not_rising]), max(Eg[not_rising]),
+        gls_tab$low_from, gls_tab$low_to,
+        100 * uniroot(function(a) X2_of(a) - qchisq(0.05, df4), c(0.013, 0.01499), tol = 1e-12)$root,
+        100 * uniroot(function(a) X2_of(a) - df4, c(0.013, 0.0149999), tol = 1e-12)$root))
+
+  png(file.path(out_dir, "fig-e06-gls-uncertainty.png"), width = 2000, height = 1000, res = 230)
+  par(mar = c(4.5, 4.8, 3, 1), col.axis = INK2, col.lab = INK, fg = INK2)
+  y_max <- 100 * max(se_wls, unlist(se_gls))
+  plot(Eg, 100 * se_wls, log = "x", type = "n", xaxt = "n", ylim = c(0.5, y_max * 1.05),
+       main = "Uncertainty of the efficiency read off the curve",
+       xlab = "Energy (keV)", ylab = "Relative standard uncertainty (%)")
+  axis(1, at = x_ticks, labels = x_ticks)
+  abline(v = x_ticks, h = seq(0.5, 3, 0.5), col = GRID_C)
+  abline(v = E0, col = INK2, lty = 3)
+  text(E0, 0.62, "661.7 keV", pos = 4, cex = 0.8, col = INK)
+  rug(E, col = INK, lwd = 1.5, ticksize = 0.03)
+  gls_lty <- c(3, 1, 4)
+  for (j in seq_along(uA_set)) lines(Eg, 100 * se_gls[[j]], col = COL_AQUA, lwd = 3, lty = gls_lty[j])
+  lines(Eg, 100 * se_wls, col = COL_ORANGE, lwd = 3, lty = 2)
+  legend("topright", bty = "n", lwd = 3, lty = c(2, gls_lty),
+         col = c(COL_ORANGE, rep(COL_AQUA, 3)), text.col = INK, cex = 0.85,
+         legend = c(expression("WLS, points independent"),
+                    sapply(100 * uA_set, function(a)
+                      as.expression(bquote("GLS, " * u[A] == .(sprintf("%.1f%%", a)))))))
+  dev.off()
 })
-
-## ============================================================================
-## Slide with no data-derived result (skipped): 일반화최소제곱(GLS): 정의와 WLS와의 관계
-## ============================================================================
-
-## ============================================================================
-## Slide: GLS 예제: Lake Huron 수위
-## OLS trend of the annual level 1875-1972, Durbin-Watson test, residual ACF,
-## runs of one sign, and figure fig-m06-gls-lakehuron.png. The figure also
-## draws the REML GLS fit, which is therefore fitted here; its numbers are
-## reported under the next slide.
-## ============================================================================
-lh <- data.frame(year  = as.numeric(time(LakeHuron)),
-                 level = as.numeric(LakeHuron))
-nl <- nrow(lh)
-cat("\nLake Huron: n =", nl, " years", min(lh$year), "-", max(lh$year),
-    " consecutive:", all(diff(lh$year) == 1), "\n")
-
-fit_ols <- lm(level ~ year, data = lh)
-s_ols   <- summary(fit_ols)
-e   <- residuals(fit_ols)
-DW  <- sum(diff(e)^2) / sum(e^2)
-dwe <- lmtest::dwtest(fit_ols, alternative = "greater")
-ac  <- acf(e, plot = FALSE, lag.max = 12)$acf[, , 1]
-runs <- sum(diff(sign(e)) != 0) + 1
-
-fit_reml <- gls(level ~ year, data = lh, correlation = corAR1(form = ~ year),
-                method = "REML")
-rho_reml <- as.numeric(coef(fit_reml$modelStruct$corStruct, unconstrained = FALSE))
-s_reml   <- summary(fit_reml)$tTable
-tq       <- qt(0.975, nl - 2)
-
-band <- function(vc, beta) {
-  xs <- seq(min(lh$year), max(lh$year), length.out = 200)
-  X0 <- cbind(1, xs)
-  fit <- as.numeric(X0 %*% beta)
-  se  <- sqrt(rowSums((X0 %*% vc) * X0))
-  list(x = xs, fit = fit, lo = fit - tq * se, hi = fit + tq * se)
-}
-b_ols <- band(vcov(fit_ols), coef(fit_ols))
-b_gls <- band(vcov(fit_reml), coef(fit_reml))
-
-png(file.path(out_dir, "fig-m06-gls-lakehuron.png"), width = 2100, height = 840, res = 150)
-op <- par(mfrow = c(1, 2), mar = c(4.4, 4.8, 3.0, 1.2), cex.axis = 1.05,
-          cex.lab = 1.15, cex.main = 1.25)
-
-## (a) the series, the two fitted trends and their 95% confidence bands
-plot(lh$year, lh$level, type = "n", xlab = "Year", ylab = "Lake level (feet)",
-     main = "(a) Annual level with the two fitted trends",
-     ylim = range(lh$level, b_gls$lo, b_gls$hi))
-polygon(c(b_gls$x, rev(b_gls$x)), c(b_gls$lo, rev(b_gls$hi)),
-        col = "#DD845233", border = NA)
-polygon(c(b_ols$x, rev(b_ols$x)), c(b_ols$lo, rev(b_ols$hi)),
-        col = "#4C72B044", border = NA)
-lines(lh$year, lh$level, col = "grey45", lwd = 1.3)
-points(lh$year, lh$level, pch = 21, bg = "grey85", col = "grey35", cex = 0.8)
-lines(b_ols$x, b_ols$fit, col = "#4C72B0", lwd = 2.6)
-lines(b_gls$x, b_gls$fit, col = "#C44E52", lwd = 2.6, lty = 2)
-legend("topright", bty = "n", cex = 0.98, lwd = 2.6, lty = c(1, 2),
-       col = c("#4C72B0", "#C44E52"),
-       legend = c(sprintf("OLS  slope %.4f (SE %.4f)",
-                          coef(fit_ols)[2], s_ols$coefficients[2, 2]),
-                  sprintf("GLS  slope %.4f (SE %.4f)",
-                          coef(fit_reml)[2], s_reml[2, 2])))
-
-## (b) residual ACF with the AR(1) curve rho^k drawn through it
-L <- 12
-plot(0:L, ac[1:(L + 1)], type = "n", xlab = "Lag (years)",
-     ylab = "Residual autocorrelation", ylim = c(-0.3, 1),
-     main = "(b) Residual ACF and the fitted AR(1) curve")
-abline(h = 0, col = "grey35")
-abline(h = c(-1, 1) * 1.96 / sqrt(nl), col = "#4C72B0", lty = 3, lwd = 1.6)
-segments(0:L, 0, 0:L, ac[1:(L + 1)], lwd = 7, col = "#4C72B0")
-lines(0:L, rho_reml^(0:L), col = "#C44E52", lwd = 2.6)
-points(0:L, rho_reml^(0:L), pch = 16, col = "#C44E52", cex = 0.9)
-legend("topright", bty = "n", cex = 0.98,
-       legend = c(sprintf("Durbin-Watson = %.3f  (p = %.1e)", DW, dwe$p.value),
-                  sprintf("AR(1) curve: rho^k with rho = %.3f", rho_reml),
-                  "dotted: +/- 1.96/sqrt(n)"))
-par(op)
-dev.off()
-
-rec("GLS 예제: Lake Huron 수위",
-    c("n", "first year", "last year", "Durbin-Watson d", "Durbin-Watson exact p",
-      "residual ACF lag 1", "residual ACF lag 2", "residual ACF lag 3",
-      "runs of one sign", "sign changes (= runs - 1)"),
-    c(nl, min(lh$year), max(lh$year), DW, dwe$p.value,
-      ac[2], ac[3], ac[4], runs, runs - 1))
-
-## ============================================================================
-## Slide: GLS 예제: OLS와 GLS 비교
-## rho estimated three ways (Cochrane-Orcutt, ML, REML), OLS vs feasible GLS
-## (REML, AR(1)) coefficient table, slope CIs, likelihood ratio test for
-## rho = 0, and the lag-1 autocorrelation left after the GLS transform.
-## ============================================================================
-X  <- model.matrix(fit_ols)
-yl <- lh$level
-p  <- ncol(X)
-
-gls_by_hand <- function(rho) {
-  V    <- rho^abs(outer(seq_len(nl), seq_len(nl), "-"))
-  Vinv <- solve(V)
-  XtVX <- t(X) %*% Vinv %*% X
-  beta <- solve(XtVX, t(X) %*% Vinv %*% yl)
-  res  <- yl - X %*% beta
-  s2   <- as.numeric(t(res) %*% Vinv %*% res) / (nl - p)
-  list(beta = drop(beta), se = sqrt(diag(s2 * solve(XtVX))), s2 = s2, rho = rho)
-}
-
-## Cochrane-Orcutt: start from the residual lag-1 correlation and iterate
-r1 <- sum(e[-1] * e[-nl]) / sum(e^2)
-rho_co <- r1
-for (k in 1:200) {
-  gco    <- gls_by_hand(rho_co)
-  rco    <- yl - X %*% gco$beta
-  rho_nw <- sum(rco[-1] * rco[-nl]) / sum(rco^2)
-  if (abs(rho_nw - rho_co) < 1e-11) { rho_co <- rho_nw; break }
-  rho_co <- rho_nw
-}
-fit_ml <- gls(level ~ year, data = lh, correlation = corAR1(form = ~ year),
-              method = "ML")
-rho_ml <- as.numeric(coef(fit_ml$modelStruct$corStruct, unconstrained = FALSE))
-
-## cross-check of nlme::gls against the matrix solve at rho_reml
-g_reml <- gls_by_hand(rho_reml)
-cat("\nGLS: max abs difference hand vs nlme beta =",
-    max(abs(g_reml$beta - coef(fit_reml))), "\n")
-
-ci_ols <- confint(fit_ols)["year", ]
-ci_gls <- s_reml["year", 1] + c(-1, 1) * tq * s_reml["year", 2]
-
-## likelihood ratio test: does the AR(1) term earn its place?
-fit_ml0 <- gls(level ~ year, data = lh, method = "ML")
-lrt     <- anova(fit_ml0, fit_ml)
-print(lrt)
-
-## autocorrelation left after the GLS transform P (P'P proportional to V^-1)
-P <- diag(nl); P[1, 1] <- sqrt(1 - rho_reml^2)
-for (i in 2:nl) { P[i, i] <- 1; P[i, i - 1] <- -rho_reml }
-res_w <- as.numeric(P %*% (yl - X %*% g_reml$beta))
-
-rec("GLS 예제: OLS와 GLS 비교",
-    c("rho REML", "rho Cochrane-Orcutt", "rho ML",
-      "OLS b0", "OLS SE(b0)", "GLS b0", "GLS SE(b0)",
-      "OLS b1", "OLS SE(b1)", "GLS b1", "GLS SE(b1)",
-      "OLS t(b1)", "GLS t(b1)", "OLS p(b1)", "GLS p(b1)",
-      "OLS 95% CI lower", "OLS 95% CI upper", "GLS 95% CI lower", "GLS 95% CI upper",
-      "SE ratio GLS/OLS (slope)", "CI width ratio GLS/OLS", "residual df (n - 2)",
-      "LRT chi-square (rho = 0)", "LRT p", "lag-1 autocorrelation after GLS transform",
-      "covariance cells n^2"),
-    c(rho_reml, rho_co, rho_ml,
-      s_ols$coefficients[1, 1], s_ols$coefficients[1, 2], s_reml[1, 1], s_reml[1, 2],
-      s_ols$coefficients[2, 1], s_ols$coefficients[2, 2], s_reml[2, 1], s_reml[2, 2],
-      s_ols$coefficients[2, 3], s_reml[2, 3], s_ols$coefficients[2, 4], s_reml[2, 4],
-      ci_ols[1], ci_ols[2], ci_gls[1], ci_gls[2],
-      s_reml[2, 2] / s_ols$coefficients[2, 2], diff(ci_gls) / diff(ci_ols), nl - p,
-      lrt$L.Ratio[2], lrt$`p-value`[2],
-      sum(res_w[-1] * res_w[-nl]) / sum(res_w^2),
-      nl^2))
 
 ## ============================================================================
 ## Slides with no data-derived result (skipped): 이 장의 정리 / 참고문헌

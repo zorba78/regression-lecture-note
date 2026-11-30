@@ -35,11 +35,6 @@ w(galton, "galton.csv")
 ## ---- black cherry trees (ch 01, curvature in the residuals) --------------
 w(datasets::trees, "trees.csv")
 
-## ---- Lake Huron level (ch 06, autocorrelation and GLS) ------------------
-lh <- data.frame(year = as.numeric(time(datasets::LakeHuron)),
-                 level = as.numeric(datasets::LakeHuron))
-w(lh, "lake-huron.csv")
-
 ## ---- Galapagos species (ch 05, Box-Cox) ---------------------------------
 gala_rda <- file.path("C:/Users/user/AppData/Local/Temp/claude",
                       "g--Projects-regression-lecture-note",
@@ -63,3 +58,21 @@ phys <- data.frame(
   SD = c(17, 9, 9, 7, 7, 6, 6, 6, 5, 5)
 )
 w(phys, "physical-measurement.csv")
+
+## ---- gamma-ray efficiency calibration (ch 06, relative uncertainty, WLS and GLS) ---
+# Added 2026-12-01. Source: M.-C. Lepy (2018), "Fitting in gamma-ray
+# spectrometry", ICRM Gamma-Ray Spectrometry Working Group course material,
+# LNE-LNHB, slide 9; transcribed. 15 points of one 152Eu source: energy E in keV,
+# full-energy-peak efficiency as a plain fraction (not x 10^-3), and its relative
+# standard uncertainty in percent. Same values as the vectors E, eff and u_pct in
+# code/agent/2026-11-30/make-ch06-efficiency-figures.R.
+effcal <- data.frame(
+  E_keV = c(121.8, 244.7, 344.3, 411.3, 444, 564.5, 688.6, 778.9, 867.4, 964.1,
+            1086.5, 1112.1, 1212.9, 1299.8, 1408),
+  efficiency = c(8.93e-3, 4.64e-3, 2.95e-3, 2.35e-3, 2.15e-3, 1.41e-3, 1.26e-3,
+                 1.10e-3, 9.80e-4, 8.70e-4, 7.70e-4, 7.50e-4, 6.80e-4, 6.40e-4,
+                 5.90e-4),
+  u_percent = c(1.5, 1.8, 1.5, 3.6, 2.7, 12.3, 7.8, 1.5, 2.7, 1.5, 1.8, 1.8,
+                5.4, 5.1, 1.5)
+)
+w(effcal, "efficiency-calibration.csv")

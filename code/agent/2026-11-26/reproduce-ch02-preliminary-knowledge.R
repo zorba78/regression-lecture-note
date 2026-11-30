@@ -12,7 +12,8 @@
 #                     t and F critical values, the illustrative p-value).
 #               Toy-matrix examples whose arithmetic is written out on the slide
 #               itself (13/23/33, AB vs BA, det = 8, 1, 0, 100, eigenvalues 3 and
-#               1, J^2 = J, ...) are not data-derived and are skipped, as are
+#               1, (J/2)^2 = J/2 with J the 2 x 2 matrix of ones, ...) are not
+#               data-derived and are skipped, as are
 #               slides with definitions only.
 #
 #               The code is MOVED, not rewritten: every block names the script
