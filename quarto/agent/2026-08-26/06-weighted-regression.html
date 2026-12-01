@@ -2047,6 +2047,7 @@ display:block!important;
 <span class="math inline">\(R^2_w=1-S_W(\hat{\boldsymbol\beta}_W)\big/\sum_i w_i(y_i-\bar y_w)^2\)</span>: 가중 결정계수, <span class="math inline">\(\bar y_w=\sum_i w_iy_i\big/\sum_i w_i\)</span>: 가중평균
 </li>
 </ul>
+<style> html.print-pdf #차식-적합-계수에-대해서는-선형 .MathJax_Preview { display: none }</style>
 <aside class="notes">
 <p>잔차가 U자를 그렸으니 처방은 5장의 처방 표에 적어 두었던 대로 곡선 항을 넣는 것이고, 가장 간단한 곡선은 x의 제곱 항을 하나 더한 2차식입니다.</p>
 <p>여기서 2차식이면 비선형 회귀가 아니냐고 물으시는 분들이 많습니다. 그렇지 않습니다. 그래프로 그리면 곡선이지만, 우리가 추정하는 베타0, 베타1, 베타2는 식에 1차로만 들어가 있습니다. x 제곱을 새 설명변수 하나로 보고 설계행렬에 열을 하나 더 붙이면 4장의 다중회귀와 똑같은 모양이 되고, 가중치도 똑같이 1/SD²을 넣어서 앞에서 본 WLS 공식으로 그대로 풉니다. 즉, 회귀에서 선형이라는 말은 x에 대해서가 아니라 계수에 대해서 선형이라는 뜻입니다.</p>
@@ -2797,6 +2798,7 @@ display:block!important;
 </div>
 </div>
 </div>
+<style> html.print-pdf #일반화최소제곱gls-정의와-wls와의-관계 .MathJax_Preview { display: none }</style>
 <aside class="notes">
 <p>효율 교정점처럼 오차끼리 상관이 있을 때 쓰는 방법이 일반화최소제곱, 곧 GLS입니다. WLS까지는 오차들이 서로 독립이라고 가정했는데 이 가정을 풀고 오차의 공분산행렬 전체를 공식에 넣은 것입니다. 공식 모양을 보시면 WLS와 골격이 똑같고 W 자리에 시그마의 역행렬이 들어갔을 뿐입니다. 그래서 시그마가 대각행렬이면, 곧 오차끼리 상관은 없고 분산만 다르면 GLS가 그대로 WLS가 됩니다. 즉, 오늘 앞에서 다룬 WLS는 GLS의 특수한 경우입니다.</p>
 <p>이 공식이 왜 이렇게 생겼는지는 한 줄로 설명할 수 있습니다. 시그마의 역행렬을 <span class="math inline">\(\mathbf P^\top\mathbf P\)</span>로 분해하는 행렬 <span class="math inline">\(\mathbf P\)</span>로 자료를 한 번 변환해 주면 그 오차는 서로 상관이 없고 분산도 모두 같아지는데, 이렇게 변환한 자료에 보통의 최소제곱을 그대로 쓴 결과가 GLS입니다. 실제로 GLS 소프트웨어가 내부에서 하는 일이 이 변환입니다. 그리고 4장에서 등분산일 때 OLS가 BLUE라고 했던 Gauss-Markov 정리를 일반화한 것이 Aitken 정리인데, 오차 구조를 알고 있다면 그 안에서 최선은 GLS라는 내용입니다.</p>

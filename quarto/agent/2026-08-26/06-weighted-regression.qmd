@@ -656,6 +656,8 @@ $x$ 에 대해서는 곡선이지만 계수 $\beta_0,\beta_1,\beta_2$ 에 대해
 <li>$R^2_w=1-S_W(\hat{\boldsymbol\beta}_W)\big/\sum_i w_i(y_i-\bar y_w)^2$: 가중 결정계수, $\bar y_w=\sum_i w_iy_i\big/\sum_i w_i$: 가중평균</li>
 </ul>
 
+<style>/* PDF print only. reveal sizes each print page before MathJax typesets, while every formula still shows its raw-TeX preview; that preview made this slide measure 1146px > the 1126px page and gave it a blank second page. Hiding the previews in print mode only leaves the screen view unchanged. */ html.print-pdf #차식-적합-계수에-대해서는-선형 .MathJax_Preview { display: none }</style>
+
 ::: notes
 잔차가 U자를 그렸으니 처방은 5장의 처방 표에 적어 두었던 대로 곡선 항을 넣는 것이고, 가장 간단한 곡선은 x의 제곱 항을 하나 더한 2차식입니다.
 
@@ -1088,6 +1090,8 @@ $$\hat{\boldsymbol\beta}_{GLS}=(\mathbf X^\top\boldsymbol\Sigma^{-1}\mathbf X)^{
 <li>오차가 상관되는 다른 경우: 시간 순서로 얻은 자료의 자기상관(5장 독립성 진단)</li>
 </ul>
 :::
+
+<style>/* PDF print only. Same cause as on the quadratic-fit slide: with raw-TeX previews this slide measured 1257px > the 1126px print page and got a blank second page. Screen view unchanged. */ html.print-pdf #일반화최소제곱gls-정의와-wls와의-관계 .MathJax_Preview { display: none }</style>
 
 ::: notes
 효율 교정점처럼 오차끼리 상관이 있을 때 쓰는 방법이 일반화최소제곱, 곧 GLS입니다. WLS까지는 오차들이 서로 독립이라고 가정했는데 이 가정을 풀고 오차의 공분산행렬 전체를 공식에 넣은 것입니다. 공식 모양을 보시면 WLS와 골격이 똑같고 W 자리에 시그마의 역행렬이 들어갔을 뿐입니다. 그래서 시그마가 대각행렬이면, 곧 오차끼리 상관은 없고 분산만 다르면 GLS가 그대로 WLS가 됩니다. 즉, 오늘 앞에서 다룬 WLS는 GLS의 특수한 경우입니다.
