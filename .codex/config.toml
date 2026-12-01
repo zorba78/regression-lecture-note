@@ -3,3 +3,12 @@ inherit = "core"
 
 [shell_environment_policy.set]
 ENABLE_TOOL_SEARCH = "true"
+
+[mcp_servers.positron]
+command = "cmd.exe"
+args = [
+    "/d",
+    "/c",
+    "@",
+    'c:\Users\user\AppData\Roaming\Positron\User\globalStorage\positron.positron-supervisor\mcp\Positron MCP\positron-mcp.cmd',
+]
