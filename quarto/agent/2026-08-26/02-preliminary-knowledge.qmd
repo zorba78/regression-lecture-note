@@ -454,7 +454,7 @@ $$
 ::: columns
 
 :::: {.column width="50%"}
-::: {.callout-note appearance="minimal"}
+::: {.callout-note appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-table"></i> **앞 슬라이드의 두 행렬**
 
 <ul style="margin-bottom: 0">
@@ -466,7 +466,7 @@ $$
 ::::
 
 :::: {.column width="50%"}
-::: {.callout-warning appearance="minimal"}
+::: {.callout-warning appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-table"></i> **설계행렬에서**
 
 <ul style="margin-bottom: 0">
@@ -479,7 +479,7 @@ $$
 
 :::
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-screwdriver-wrench"></i> **회귀에서의 쓰임**: $\operatorname{rank}(\mathbf X^\top\mathbf X)=\operatorname{rank}(\mathbf X)$ 이므로 $\mathbf X$ 의 열이 완전계수 $p+1$ 일 때에만 $(\mathbf X^\top\mathbf X)^{-1}$ 이 존재. 계수가 모자라면 $\hat{\boldsymbol\beta}$ 가 하나로 정해지지 않음
 :::
 
@@ -602,7 +602,7 @@ $$\|\mathbf a+\mathbf b\|^2=\|\mathbf a\|^2+\|\mathbf b\|^2
 
 ### <i class="fa-solid fa-list-check"></i> 확인
 
-::: {.callout-note appearance="minimal"}
+::: {.callout-note appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-circle-check"></i> **$\operatorname{tr}(\mathbf{AB})=\operatorname{tr}(\mathbf{BA})$ 직접 확인** ($\mathbf A$ 는 $1\times 3$, $\mathbf B$ 는 $3\times 1$)
 
 $$
@@ -615,7 +615,7 @@ $$
 $\operatorname{tr}(\mathbf{AB})=7$, $\operatorname{tr}(\mathbf{BA})=1+0+6=7$. $1\times 1$ 과 $3\times 3$ 으로 크기가 다른데도 값이 같음
 :::
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-screwdriver-wrench"></i> **회귀에서의 쓰임**: 자유도를 세는 도구. 다음 슬라이드에서 보듯 모형이 쓴 정보량 $p+1$ 과 남은 자유도 $n-p-1$ 이 모두 어떤 행렬의 대각합으로 나옴
 :::
 
@@ -636,7 +636,7 @@ $\operatorname{tr}(\mathbf{AB})=7$, $\operatorname{tr}(\mathbf{BA})=1+0+6=7$. $1
 **고윳값**(eigenvalue) $\lambda$ 와 **고유벡터**(eigenvector) $\mathbf v\neq\mathbf 0$: $\mathbf{Av}=\lambda\mathbf v$ 를 만족하는 짝. 행렬을 곱해도 **방향이 바뀌지 않고 길이만 $\lambda$ 배** 되는 특별한 방향이 고유벡터이고, 그 배율이 고윳값.
 :::
 
-::: {.callout-note appearance="minimal"}
+::: {.callout-note appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-circle-check"></i> **직접 확인** ($\mathbf A$ 는 대칭행렬)
 
 $$\mathbf A=\begin{pmatrix}2&1\\ 1&2\end{pmatrix},\qquad
@@ -652,7 +652,7 @@ $\lambda_1=3$ 의 방향은 $(1,1)$, $\lambda_2=1$ 의 방향은 $(1,-1)$. 방�
 <li>$\det(\mathbf A)=\prod_j\lambda_j$: 확인 $2\cdot2-1\cdot1=3=3\times 1$</li>
 </ul>
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-screwdriver-wrench"></i> **회귀에서의 쓰임**: 앞 슬라이드의 대각합을 **고윳값의 합**으로 바꿔 읽을 수 있게 됨. 다음 두 슬라이드에서 자유도가 이 방식으로 세어짐
 :::
 
@@ -957,6 +957,7 @@ $$f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\
 
 ### <i class="fa-solid fa-table"></i> 구간별 포함 확률
 
+::: {style="font-size: 1.15em"}
 | Interval | Probability |
 |:---|---:|
 | $\mu\pm 1\sigma$ | 0.683 |
@@ -964,6 +965,7 @@ $$f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\
 | $\mu\pm 3\sigma$ | 0.997 |
 
 : Coverage probabilities of the normal distribution.
+:::
 
 계산: $P(|Z|\le 1)=0.683$, $P(|Z|\le 2)=0.954$, $P(|Z|\le 3)=0.997$. 평균에서 표준편차 3배 넘게 떨어질 확률은 약 0.3%
 
@@ -975,7 +977,7 @@ $$f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\
 
 측정오차 = 온도, 습도, 진동, 판독 습관 등 작은 요인 다수의 합. 따라서 종 모양 분포가 근거 있는 출발점
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-screwdriver-wrench"></i> **회귀에서의 쓰임**: 오차 $\varepsilon_i$가 평균 0, 분산 $\sigma^2$인 정규분포를 따른다고 가정하고, 그 위에서 검정과 구간추정
 :::
 
@@ -1305,16 +1307,18 @@ $$
 
 ### <i class="fa-solid fa-list-check"></i> 절차
 
+::: {style="font-size: 1.15em"}
 <ol>
 <li>$H_0$와 $H_1$을 자료를 보기 전에 확정</li>
 <li>자료에서 검정통계량을 계산(예: $T=(\bar X-\mu_0)/(s/\sqrt{n})$)</li>
 <li>$H_0$가 참일 때 그 통계량이 따르는 분포를 확인(예: 자유도 $n-1$의 t분포)</li>
 <li>관측된 통계량이 그 분포에서 얼마나 드문 값인지를 측정</li>
 </ol>
+:::
 
 검정의 결론은 $H_0$의 **기각** 또는 **기각하지 못함** 두 가지뿐. "$H_0$를 채택한다"는 표현은 쓰지 않음
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-screwdriver-wrench"></i> **회귀에서의 쓰임**: 각 설명변수마다 $H_0:\beta_j=0$(그 변수의 기여가 없음) 대 $H_1:\beta_j\neq 0$의 검정
 :::
 

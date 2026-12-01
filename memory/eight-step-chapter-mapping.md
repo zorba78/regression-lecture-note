@@ -13,10 +13,10 @@ DSSI 소개자료의 **회귀분석 8단계**(1 문제의 진술 / 2 관련 변�
 |:--:|:--|:--|
 | 1~3 | 문제의 진술, 관련 변수의 선택, 자료 수집 | Introduction |
 | 4 | 모형 설정 | Preliminary Knowledge (행렬 표현), Simple Linear Regression, Multiple Linear Regression, Dummy Variable |
-| 5 | 적합 방법의 선택 | Simple Linear Regression (최소제곱), Weighted Regression (가중최소제곱) |
+| 5 | 적합 방법의 선택 | Simple Linear Regression (최소제곱), Weighted Regression (가중최소제곱, 일반화최소제곱) |
 | 6 | 모형 적합 | Simple Linear Regression, Multiple Linear Regression |
-| 7 | 모형 검증과 비판 | Diagnosis & Variable Selection |
-| 8 | 선택된 모형의 사용 | Simple Linear Regression (구간추정), Multiple Linear Regression (예측) |
+| 7 | 모형 검증과 비판 | Diagnosis & Variable Selection, Weighted Regression (가중 잔차, 적합결여 검정) |
+| 8 | 선택된 모형의 사용 | Simple Linear Regression (구간추정), Multiple Linear Regression (예측), Weighted Regression (역추정) |
 
 **2026-08-26 재구성 (DSSI 소개자료 방식)**: 사용자 지시로 Introduction 흐름을 **절차 → 자료로 걸어보기 → 강의 구성** 순으로 바꿨다. 순서는 다음과 같다.
 
@@ -43,3 +43,5 @@ DSSI 소개자료의 **회귀분석 8단계**(1 문제의 진술 / 2 관련 변�
 **Why:** 사용자가 "슬라이드 맥락이 잡히지 않는다"고 지적했고 원인이 장들을 꿰는 서사 축의 부재였다. 장별 callout 방식은 2026-08-13 7장 재편(관련: [[lecture-chapter-structure]]) 때 표 한 장으로 통합되었다.
 
 **주의:** Diagnosis & Variable Selection 장은 완전모형 진단 → AIC 변수선택 → 축소모형 재진단을 **한 장 안에서** 처리한다(축소모형 `IC ~ income + temp`, $R^2=0.702$, adj. $R^2=0.680$). 진단 대상이 완전모형뿐이라고 적혀 있던 이전 기록은 폐기했다. 관련: [[lecture-draft-progress]]
+
+**2026-12-01 갱신**: 위 표는 사용자 지시로 01장 `강의의 구성`(정본 `quarto/agent/2026-08-26/01-introduction.qmd`)에서 5단계 GLS, 7단계 06장의 가중 잔차·적합결여 검정, 8단계 06장의 역추정을 더한 현재 표다. 연구 현장 사례 3건은 01장 `원자력 분야의 회귀분석 사례` 에 다시 들어와 있고, 05·07장의 `실무 적용` 슬라이드는 삭제되었다([[nuclear-regression-cases]]). 07장 `이 장의 정리` 의 "다음 장" 콜아웃도 사용자 지시로 삭제.

@@ -28,6 +28,11 @@
 #                 fig07-dummy-variable.png, fig-m07-interaction-lines.png,
 #                 tab-ch07-numbers.csv (columns slide, quantity, value)
 #
+#               Revised 2026-12-01: the slide "실무 적용: 원자로압력용기 조사취화
+#               예측식" (ASTM E900 values quoted from the literature, nothing
+#               computed here) was removed from the deck, so its skipped-section
+#               comment was removed. No computation or output changed.
+#
 #               Run   : from the project root,
 #                       Rscript code/agent/2026-11-26/reproduce-ch07-dummy-variable.R
 # File        : reproduce-ch07-dummy-variable.R
@@ -246,13 +251,6 @@ rec("상호작용 모형: 모형 선택",
       sp$r.squared, si$r.squared, sp$adj.r.squared, si$adj.r.squared,
       AIC(fit_par), AIC(fit_int),
       av$Df[2], av$Res.Df[2], av$F[2], av$`Pr(>F)`[2]))
-
-## ============================================================================
-## Slide with no data-derived result (skipped):
-##   실무 적용: 원자로압력용기 조사취화 예측식 (1878 records, 26 parameters,
-##   RMSE 13.3 C and R^2 0.875 are quoted from ASTM E900 / Metals 2022, not
-##   computed from data in this repository)
-## ============================================================================
 
 ## ============================================================================
 ## Slide: 이 장의 정리

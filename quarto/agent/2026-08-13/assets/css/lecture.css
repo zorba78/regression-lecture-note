@@ -467,3 +467,34 @@ html.print-pdf .reveal .slides section.slide.level2.pin:not(:has(> aside:not(.no
 .reveal .slides section.stepped > div.callout:last-of-type mjx-container[display="true"] {
   margin: 0 !important;
 }
+
+/* ===========================================================================
+   Date: 2026-12-01 | Korean line breaking on every slide of all eight decks.
+
+   The browser default `word-break: normal` treats each Hangul syllable as a
+   break opportunity, so a Korean word could be split across two lines
+   ("표준오 / 차", "공 / 분산"). `keep-all` breaks Korean text only at spaces,
+   the way Korean is normally set. For text with no Korean in it (Latin text,
+   URLs, code) it is identical to `normal`, so those wrap exactly as before.
+
+   `overflow-wrap: break-word` is the safety valve: a single unbroken run that
+   is wider than its whole line (a long URL in a reference list) may still be
+   broken rather than run off the right edge. It does not lower a table
+   column's minimum width, so table cells keep whole words and widen instead.
+
+   Scope is the slide sections only. The quarto/site pages do not load this
+   file. The speaker notes are reset to the default below: inside the slide
+   they are display:none and the speaker view renders their HTML in its own
+   window, so the reset only keeps the notes explicitly out of this rule.
+
+   This replaces the per-block `style="word-break: keep-all"` that deck 04
+   carried on three slides; do not add it back inline.
+   =========================================================================== */
+.reveal .slides section {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.reveal .slides section aside.notes {
+  word-break: normal;
+  overflow-wrap: normal;
+}

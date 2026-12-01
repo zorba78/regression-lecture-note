@@ -489,6 +489,7 @@ $$r_i=y_i-(a_0+a_1x_i)$$
 
 ::: {.column width="40%"}
 
+::: {style="font-size: 1.15em"}
 ::: {.highlight-box}
 **잔차** $e_i=y_i-\hat y_i$
 :::
@@ -507,6 +508,7 @@ $$\min_{\beta_0,\beta_1}\;\sum_{i=1}^{n}\left(y_i-\beta_0-\beta_1x_i\right)^2$$
 :::
 
 이 제곱 합을 가장 작게 만드는 직선을 최적 직선으로 정의. 이를 **통상최소제곱법**(Ordinary Least Squares, OLS)이라 부름
+:::
 
 :::
 
@@ -580,18 +582,20 @@ $$\min_{\beta_0,\beta_1}\;\sum_{i=1}^{n}\left(y_i-\beta_0-\beta_1x_i\right)^2$$
 :::
 
 
-## 최소제곱법: 정규방정식 {.smaller}
+## 최소제곱법: 정규방정식
 
 ### <i class="fa-solid fa-pen-to-square"></i> 두 편미분을 0으로
 
 목적함수를 $S(\beta_0,\beta_1)=\sum_{i=1}^{n}(y_i-\beta_0-\beta_1x_i)^2$ 라 두면, 최소점에서 두 편미분이 모두 0
 
+::: {style="font-size: 1.3em"}
 $$
 \begin{aligned}
 \frac{\partial S}{\partial\beta_0} &= -2\sum_{i=1}^{n}(y_i-\beta_0-\beta_1x_i)=0\\
 \frac{\partial S}{\partial\beta_1} &= -2\sum_{i=1}^{n}x_i(y_i-\beta_0-\beta_1x_i)=0
 \end{aligned}
 $$
+:::
 
 정리하면 미지수가 둘인 연립방정식, 곧 <span style="white-space: nowrap">**정규방정식**</span>
 
@@ -639,7 +643,7 @@ $$\hat\beta_1=\frac{S_{xy}}{S_{xx}},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x$
 
 ![Least-squares fit of ice cream consumption on temperature, with the mean point marked](../../../output/agent/2026-08-27/fig-s02-mean-point.png){width=100% .nostretch style="max-height: 620px"}
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" style="font-size: 115%"}
 <ul>
 <li>절편 식 $\hat\beta_0=\bar y-\hat\beta_1\bar x$ 를 옮기면 $\bar y=\hat\beta_0+\hat\beta_1\bar x$, 곧 $x=\bar x$ 에서의 적합값이 정확히 $\bar y$. 확인 $0.207+0.00311\times 49.1=0.359=\bar y$</li>
 <li>첫 번째 정규방정식으로부터 잔차의 합은 항상 0: $\sum_{i=1}^{n}e_i=0$. 따라서 잔차의 평균도 0이며, 직선은 자료의 한가운데를 지나감</li>
@@ -720,6 +724,7 @@ $$\ell \text{ 을 최대화}\;\Longleftrightarrow\;S(\beta_0,\beta_1)\text{ 을 
 $\sigma^2$ 에 대해서는 $\dfrac{\partial\ell}{\partial\sigma^2}=-\dfrac{n}{2\sigma^2}+\dfrac{S}{2(\sigma^2)^2}=0$ 이므로 $\hat\sigma^2_{ML}=S(\hat\beta_0,\hat\beta_1)/n$
 
 :::{style="margin-top: 1em; margin-bottom: 1em"}
+::: {style="font-size: 1.2em"}
 | Quantity | Least squares | Maximum likelihood |
 |:------------|:-----------------------|:-----------------------|
 | $\hat\beta_1$ | 0.003107 | 0.003107 |
@@ -728,12 +733,13 @@ $\sigma^2$ 에 대해서는 $\dfrac{\partial\ell}{\partial\sigma^2}=-\dfrac{n}{2
 
 : Simple regression of IC on temp, n = 30. The two criteria give the same line.
 :::
+:::
 
 
 - **절편과 기울기는 동일**
 - $E(\hat\sigma^2_{ML})=\frac{n-2}{n}\sigma^2$: **편향추정량**
 
-::: {.callout-important appearance="minimal"}
+::: {.callout-important appearance="minimal" style="font-size: 125%"}
 <ul>
 <li>정규가정이 있으면 최소제곱은 <b>가장 그럴듯한 직선</b>이기도 함. 앞서 제곱합을 택한 세 번째 근거가 여기서 증명됨</li>
 <li>표준오차·검정·신뢰구간에는 자유도를 반영한 불편추정량 $S/(n-2)$ 를 씀. $\hat\sigma^2_{ML}$ 은 뒤의 AIC 계산에 쓰임</li>
@@ -851,7 +857,7 @@ $$\hat y=0.207+0.00311\,x$$
 :::
 
 
-## Gauss-Markov 정리 {.smaller}
+## Gauss-Markov 정리
 
 ### <i class="fa-solid fa-bullseye"></i> 최소분산 선형 불편추정량
 
@@ -861,7 +867,7 @@ $$\hat y=0.207+0.00311\,x$$
 
 <!-- 다음 세 장에서 이 주장을 차례로 확인. ① 최소제곱 추정량이 **불편**함 ② 그 **분산**의 공식 ③ 어떤 선형 불편추정량도 그보다 분산이 작을 수 없음 -->
 
-::: {.callout-note appearance="minimal"}
+::: {.callout-note appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-triangle-exclamation"></i> **정리가 말하지 않는 것**
 
 <ul>
@@ -1108,7 +1114,7 @@ $S_{xx}$가 클수록, 곧 설명변수가 넓게 퍼져 있을수록 기울기�
 :::
 
 
-## 회귀계수의 검정 {.smaller}
+## 회귀계수의 검정
 
 ### <i class="fa-solid fa-bullseye"></i> 정의
 
@@ -1137,7 +1143,7 @@ $t$ 값은 기울기를 그 흔들림으로 나눈 값입니다. 그러니 기�
 :::
 
 
-## 회귀계수 검정: 결과와 $p$값 {.smaller}
+## 회귀계수 검정: 결과와 $p$값
 
 ### <i class="fa-solid fa-table"></i> 아이스크림 자료
 
@@ -1150,7 +1156,7 @@ $t$ 값은 기울기를 그 흔들림으로 나눈 값입니다. 그러니 기�
 
 각 $t$ 는 추정값을 자기 표준오차로 나눈 값이고, 자유도 28의 $t$분포에서 그 값의 양측 꼬리 면적이 $p$값
 
-::: {.callout-note appearance="minimal"}
+::: {.callout-note appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-lightbulb"></i> **$p$값 읽는 법**: $H_0$가 참이라는 **가정 아래** 지금 관측된 것만큼 또는 그보다 더 극단적인 결과가 나올 확률
 
 <ul>
@@ -1209,6 +1215,7 @@ $$SST=SSR+SSE,\qquad R^2=\frac{SSR}{SST}=1-\frac{SSE}{SST}$$
 $$R^2=\left[\operatorname{corr}(y,x)\right]^2=\left[\operatorname{corr}(y,\hat y)\right]^2$$
 :::
 
+::: {style="font-size: 1.2em"}
 | Quantity | Value |
 |:--|--:|
 | $r=\operatorname{corr}(y,x)$ | 0.776 |
@@ -1216,6 +1223,7 @@ $$R^2=\left[\operatorname{corr}(y,x)\right]^2=\left[\operatorname{corr}(y,\hat y
 | $R^2$ of the fitted model | 0.602 |
 
 : The coefficient of determination equals the squared correlation (IC on temp, n = 30)
+:::
 
 <i class="fa-solid fa-triangle-exclamation"></i> **주의**
 
@@ -1248,6 +1256,7 @@ $$R^2=\left[\operatorname{corr}(y,x)\right]^2=\left[\operatorname{corr}(y,\hat y
 앞의 $SST=SSR+SSE$ 를 자유도와 함께 표로 정리하면, 모형 전체를 한꺼번에 검정하는 통계량이 나옴
 :::
 
+::: {style="font-size: 1.2em"}
 | Source | df | Sum of squares | Mean square | $F$ |
 |:--|:--|:--|:--|:--|
 | Regression | 1 | $SSR$ | $MSR=SSR/1$ | $MSR/MSE$ |
@@ -1255,10 +1264,11 @@ $$R^2=\left[\operatorname{corr}(y,x)\right]^2=\left[\operatorname{corr}(y,\hat y
 | Total | $n-1$ | $SST$ | | |
 
 : Analysis of variance for simple linear regression
+:::
 
 **평균제곱(Mean square)** 은 제곱합을 자유도로 나눈 값, 곧 **자유도 하나당 변동**. 크기가 다른 두 제곱합을 견줄 수 있게 척도를 맞추는 작업이며, $MSE=\hat\sigma^2$ 은 앞에서 쓴 오차분산 추정값과 같은 것
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" style="font-size: 125%"}
 <ul>
 <li>가설은 $H_0:\beta_1=0$ 대 $H_1:\beta_1\neq 0$ 로 $t$ 검정과 같음. 단순회귀에서는 설명변수가 하나뿐이라 <b>모형 전체의 검정</b>과 <b>기울기 하나의 검정</b>이 같은 질문</li>
 <li>$H_0$ 가 참이면 $MSR$ 과 $MSE$ 가 모두 $\sigma^2$ 의 불편추정량이 되어 $F$ 는 1 근처. 설명한 몫이 커질수록 $F$ 가 커짐</li>
@@ -1281,6 +1291,7 @@ $$R^2=\left[\operatorname{corr}(y,x)\right]^2=\left[\operatorname{corr}(y,\hat y
 
 ### <i class="fa-solid fa-table"></i> 두 검정의 일치
 
+::: {style="font-size: 1.2em"}
 | Source | df | Sum Sq | Mean Sq | $F$ | $p$-value |
 |:--|--:|--:|--:|--:|--:|
 | Regression | 1 | 0.075514 | 0.075514 | 42.28 | $4.8\times10^{-7}$ |
@@ -1288,8 +1299,9 @@ $$R^2=\left[\operatorname{corr}(y,x)\right]^2=\left[\operatorname{corr}(y,\hat y
 | Total | 29 | 0.125523 | | | |
 
 : Analysis of variance for the ice cream data (IC on temp, n = 30)
+:::
 
-::: {.callout-note appearance="minimal"}
+::: {.callout-note appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-circle-check"></i> **설명변수가 하나면 두 검정이 완전히 같음**
 
 $$F=t^2:\qquad 6.5023^2=42.280,\qquad
@@ -1298,7 +1310,7 @@ F(0.95;1,28)=2.0484^2=4.196=\big[t(0.975;28)\big]^2$$
 통계량도 임계값도 $p$값$(4.8\times10^{-7})$ 도 모두 일치. 설명변수가 둘 이상이면 이 관계는 깨지고, $F$ 는 계수 전체를 한꺼번에 묻는 별도의 검정이 됨
 :::
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" style="font-size: 125%"}
 <ul>
 <li>세로로 더해짐: $0.075514+0.050009=0.125523$, $1+28=29$</li>
 <li>$MSE=0.001786=\hat\sigma^2$ 이고 $\sqrt{MSE}=0.04226=\hat\sigma$ 가 잔차 표준오차</li>
@@ -1394,7 +1406,7 @@ $$\hat y_0\pm t_{\alpha/2,\,n-2}\;\hat\sigma\sqrt{1+\frac{1}{n}+\frac{(x_0-\bar 
 :::
 
 
-## 두 구간의 수치 비교 {.smaller}
+## 두 구간의 수치 비교
 
 ### <i class="fa-solid fa-table"></i> 아이스크림 자료, $x_0=65$
 
@@ -1430,15 +1442,23 @@ $$c=\frac{1}{n}+\frac{(x_0-\bar x)^2}{S_{xx}}=\frac{1}{30}+\frac{15.9^2}{7820.7}
 
 ### <i class="fa-solid fa-pen-to-square"></i> 자료에서 $t$ 통계량까지
 
+::: {style="font-size: 1.2em"}
 $$S_{xx}=\sum_{i=1}^{n}(x_i-\bar x)^2=7820.7,\qquad S_{xy}=\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)=24.3$$
 
+::: {style="padding-top: 0.5em"}
 $$\hat\beta_1=\frac{S_{xy}}{S_{xx}}=\frac{24.3}{7820.7}=0.00311,\qquad
 \hat\beta_0=\bar y-\hat\beta_1\bar x=0.207$$
+:::
 
+::: {style="padding-top: 0.5em"}
 $$\hat\sigma^2=\frac{\mathrm{SSE}}{n-2}=\frac{0.0500}{28}=0.00179,\qquad \hat\sigma=0.0423$$
+:::
 
+::: {style="padding-top: 0.5em"}
 $$\mathrm{SE}(\hat\beta_1)=\sqrt{\frac{\hat\sigma^2}{S_{xx}}}=\sqrt{\frac{0.00179}{7820.7}}=0.000478,\qquad
 t=\frac{\hat\beta_1}{\mathrm{SE}(\hat\beta_1)}=6.50$$
+:::
+:::
 
 ::: notes
 이 장에서 배운 식들이 실제로 어떻게 이어지는지를 한 화면에 모았습니다. 위에서부터 따라가 보시면 좋겠습니다.
@@ -1451,7 +1471,7 @@ t=\frac{\hat\beta_1}{\mathrm{SE}(\hat\beta_1)}=6.50$$
 :::
 
 
-## 계산 경로: 결과표와 각 항의 뜻 {.smaller}
+## 계산 경로: 결과표와 각 항의 뜻
 
 ### <i class="fa-solid fa-table"></i> 프로그램 출력표
 
@@ -1462,7 +1482,7 @@ t=\frac{\hat\beta_1}{\mathrm{SE}(\hat\beta_1)}=6.50$$
 
 : Fitted model IC on temp; residual standard error 0.0423 on 28 degrees of freedom, R-squared 0.602
 
-::: {.callout-tip appearance="minimal"}
+::: {.callout-tip appearance="minimal" style="font-size: 125%"}
 <i class="fa-solid fa-lightbulb"></i> **각 항의 뜻**
 
 <ul>

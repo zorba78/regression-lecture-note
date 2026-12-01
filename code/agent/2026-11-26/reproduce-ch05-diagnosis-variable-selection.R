@@ -58,6 +58,11 @@
 #                 output/agent/2026-11-26/reproduce/ch05/tab-ch05-numbers.csv
 #                   (columns: slide, quantity, value)
 #
+#               Revised 2026-12-01: the slide "실무 적용: 방사선 선량-반응 모형
+#               선택" (Life Span Study values quoted from the literature, nothing
+#               computed here) was removed from the deck, so it was dropped from
+#               the skipped-slide comment. No computation or output changed.
+#
 #               Run from the project root:
 #                 Rscript code/agent/2026-11-26/reproduce-ch05-diagnosis-variable-selection.R
 # File        : reproduce-ch05-diagnosis-variable-selection.R
@@ -641,10 +646,8 @@ mtext("Residual diagnostics: selected model (income, temp)", outer = TRUE,
       cex = 1.2, col = INK)
 invisible(dev.off())
 
-# (Slide "자동 선택의 한계": no numbers. Slide "실무 적용: 방사선 선량-반응 모형
-#  선택": ERR values and counts are quoted from the Life Span Study paper
-#  (Carcinogenesis, 2025); no data set for them is in this repository, so they
-#  are not reproduced. Slides "이 장의 정리", "참고문헌": no numbers.)
+# (Slide "자동 선택의 한계": no numbers. Slides "이 장의 정리", "참고문헌": no
+#  numbers.)
 
 ## ---- write the number table ----------------------------------------------------
 write.csv(nums, file.path(FIG_DIR, "tab-ch05-numbers.csv"), row.names = FALSE,

@@ -17,3 +17,5 @@ date: 2026-08-13
 출처: Carcinogenesis (2025), "Summary of radiation effects on incidence of solid cancers in the Life Span Study of atomic bomb survivors: 1958-2009"
 
 **Why:** 기존 "연구 현장" 슬라이드가 일반론(검교정·용량반응·성능저하)뿐이라 작위적이라는 지적을 받았다. 관련: [[lecture-draft-progress]]
+
+**덱에서의 쓰임(2026-12-01 갱신)**: 사례 1(조사취화)과 사례 3(선량-반응)의 실무 적용 슬라이드는 사용자 지시로 07장·05장에서 삭제했다("논문의 분석 결과를 보여주는 것이라 이전 예시만으로 충분"). 두 사례는 01장 `원자력 분야의 회귀분석 사례` 소개에만 남고, 뒤 장에서 다시 다루는 것은 사례 2(감마선 효율 검교정, 06장)뿐이다. 05·07장 참고문헌에서 ICRP 103, ASTM E900-21e1, Metals 12(3) 481 을 뺐고 01·08장 참고문헌에는 남아 있다.
