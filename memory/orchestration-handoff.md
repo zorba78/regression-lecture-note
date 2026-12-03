@@ -10,7 +10,7 @@ date: 2026-11-25
 | 항목 | 값 |
 |:--|:--|
 | active | claude |
-| updated | 2026-12-01 20:32 |
+| updated | 2026-12-03 11:00 |
 | updated_by | claude |
 | stop_reason | - (사용 한계로 멈추면 한도 재설정 시각에 아래 '재개 절차'부터 이어감) |
 
@@ -18,19 +18,14 @@ date: 2026-11-25
 
 ## 작업
 
-- 목표: 04장 1·2차 수정과 1~8장 배포본 대본 복원.
-- 완료 기준: 충족. 04장 렌더 exit 0, slidecheck clipped 0 / overflow 0, H2 44·노트 44, "우도" 0건, `docs/slides` 가 렌더본과 동일.
+- 목표(2026-12-03 사용자 지시 "각 슬라이드 강의 대본 스크립트 주석 처리 후 커밋 및 푸시"): 8개 장 qmd 의 `::: notes` 블록 224개(01 24, 02 31, 03 40, 04 44, 05 31, 06 32, 07 15, 08 7; 01 의 이미 주석 처리된 정리 슬라이드 안의 것 포함 여부는 워커가 확인)를 HTML 주석으로 감쌈. 대본 문장은 지우지 않음. 재렌더, 사이트 재빌드, 커밋·푸시.
+- 완료 기준: 주석 밖에 남은 `::: notes` 0, 주석을 벗기면 HEAD 와 byte 동일, 렌더된 html 에 `aside class="notes"` 0, slidecheck clipped 0 / overflow 0, docs/slides = 렌더본.
+- 상태(2026-12-03 10:30, 미커밋): 워커 완료·오케스트레이터 검증됨. qmd 8개에 `<!--`/`-->` 줄만 추가(223쌍 = 446줄, 삭제 0; 01 의 기존 주석 안 1개는 그대로), 렌더된 html 8개 aside notes 0. 새 파일 code/agent/2026-12-03/comment-out-notes.py, verify-notes-commented.py. slidecheck 223장 clipped 0 / overflow 0, HEAD 와 byte 동일 복원, 대본 유출 0 은 워커 실행. 복원 규칙: `::: notes` 바로 위의 단독 `<!--` 줄과 닫는 `:::` 바로 아래의 단독 `-->` 줄 삭제.
+- 사용자 결정(2026-12-03): 공개 사이트도 대본 없이 갱신, html 소스에 주석으로 남는 대본은 그대로 둠. 오케스트레이터: build-site.py 의 노트 0개 종료 검사 삭제(주석 갱신), build-site.py exit 0, docs/slides 8개 = 렌더본(notes 0), docs/pdf 변경 0건. 커밋·푸시함. 남은 것: notes_lib.py 계열 도구(diagnose-notes.py, revise-notes.py, apply-word-fixes.py)는 주석을 풀어야 동작.
 
 ## 끝난 것
 
-- 1차: γ̂·δ̂ 정의, 추상 표현 교체, 연결 문장. 2차: 최대가능도 두 장 이동, '보정' 제목 변경, 분산식 유도 1단계 축소, F=t² 상자 삭제, 결론 식 기호 교체, 분자·분모 진술 수정, 용어 최대가능도. 사이트 재빌드.
-
-## 남은 것 (모두 사용자 결정 대기)
-
-- 04장 PDF 재생성: 사용자가 최종본 확인 후 지시. `python code/agent/2026-08-31/make-pdfs.py 04-multiple-linear-regression`.
-- `memory/lecture-draft-progress.md` 25행이 삭제된 F=t² 상자를 04장 내용으로 적고 있음.
-- 03장 노트 704행 "결합우도함수" 2회.
-- 커밋·푸시.
+- 2026-12-02 까지의 작업은 모두 커밋·푸시됨(HEAD ce1c1d5, 작업 트리 깨끗). 아래 "다음 단계"의 "미커밋" 표기는 당시 기록.
 
 ## 다음 단계
 

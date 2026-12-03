@@ -112,9 +112,9 @@ def main():
         print(f"quarto render exit={r.returncode}")
 
     # Copy after rendering, never before. The deck is published exactly as it
-    # renders, speaker notes included: reveal's speaker window (the "s" key, or
-    # Tools > Speaker View in the slide menu) reads them out of the page, so
-    # they have to be in the published copy to be readable on the site.
+    # renders. Since 2026-12-03 the speaker notes are commented out in the qmd
+    # sources (user decision), so the published copy carries no notes; the
+    # count below is printed for information only.
     (DOCS / "slides").mkdir(parents=True, exist_ok=True)
     for c in chs:
         src = DECKS / f'{c["stem"]}.html'
@@ -124,8 +124,6 @@ def main():
         shutil.copyfile(src, dst)
         kept = dst.read_text(encoding="utf-8").count('<aside class="notes"')
         print(f'  {c["stem"]:38s} notes={kept}')
-        if not kept:
-            sys.exit(f"{src.name}: published copy carries no speaker notes")
 
     # docs/data is written by export-data.R; this only checks it is there.
     expected = ["ice.csv", "galton.csv", "trees.csv", "gala.csv",
